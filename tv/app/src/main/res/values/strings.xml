@@ -131,6 +131,17 @@
     <string name="profile_continue_watching">Continue Watching</string>
     <string name="profile_stats_summary">%1$d in My List  ·  %2$d Continue Watching</string>
     <string name="profile_continue_empty">Nothing in progress yet. Start watching something!</string>
+    <string name="profile_tmdb_key_title">TMDB API key</string>
+    <string name="profile_tmdb_key_set">Set</string>
+    <string name="profile_tmdb_key_not_set">Not set</string>
+    <string name="profile_tmdb_key_hint">Paste your TMDB API key</string>
+    <string name="profile_tmdb_key_message">Create a free key at themoviedb.org/settings/api. It is stored only on this TV and used for TMDB catalog requests.</string>
+    <string name="profile_tmdb_key_required">Enter a TMDB API key</string>
+    <string name="profile_tmdb_key_save">Save</string>
+    <string name="profile_tmdb_key_clear">Remove</string>
+    <string name="tmdb_key_required_title">TMDB API key needed</string>
+    <string name="tmdb_key_required_message">MovieMax uses your own TMDB API key for catalog data. Create a free key at themoviedb.org/settings/api, then add it under Profile → TMDB API key.</string>
+    <string name="tmdb_key_open_profile">Open Profile</string>
     <string name="profile_subscription_label">Subscription</string>
     <string name="profile_subscription_free">Free</string>
     <string name="profile_subscription_free_details">Free daily stream access</string>

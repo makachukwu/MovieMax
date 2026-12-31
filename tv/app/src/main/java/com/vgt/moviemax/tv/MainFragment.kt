@@ -46,6 +46,7 @@ class MainFragment : BrowseSupportFragment() {
     private var hasLoadedRows = false
     private var latestLiveMatches: List<Movie> = emptyList()
     private var appliedHomeFingerprint: String? = null
+    private var keyPromptShown = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Must be set before onCreateView — otherwise Leanback skips creating RowsSupportFragment
@@ -88,6 +89,12 @@ class MainFragment : BrowseSupportFragment() {
             if (cached?.hasContent == true) {
                 applyHomeSnapshot(cached, preserveFocus = false)
                 hasLoadedRows = true
+            } else if (!TmdbBrowseClient.isConfigured()) {
+                if (!hasLoadedRows) {
+                    hideRequestLoading()
+                    promptForTmdbKey()
+                }
+                return@launch
             } else if (!hasLoadedRows) {
                 showRequestLoading()
                 showedShimmer = true
@@ -639,6 +646,19 @@ class MainFragment : BrowseSupportFragment() {
         ) {
             // Featured title/meta live on the card itself.
         }
+    }
+
+    private fun promptForTmdbKey() {
+        if (keyPromptShown || view == null) return
+        keyPromptShown = true
+        AlertDialog.Builder(requireContext(), R.style.Theme_MovieMax_AlertDialog)
+            .setTitle(R.string.tmdb_key_required_title)
+            .setMessage(R.string.tmdb_key_required_message)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.tmdb_key_open_profile) { _, _ ->
+                (activity as? MainActivity)?.openProfile()
+            }
+            .show()
     }
 
     private fun showRequestLoading() {

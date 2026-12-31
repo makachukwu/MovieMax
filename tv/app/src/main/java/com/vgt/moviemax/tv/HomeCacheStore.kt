@@ -36,6 +36,15 @@ object HomeCacheStore {
         }
     }
 
+    fun clear(context: Context) {
+        try {
+            val file = cacheFile(context)
+            if (file.exists()) file.delete()
+        } catch (error: Exception) {
+            Log.w(TAG, "disk clear failed", error)
+        }
+    }
+
     private fun cacheFile(context: Context): File =
         File(context.cacheDir, CACHE_FILE)
 }

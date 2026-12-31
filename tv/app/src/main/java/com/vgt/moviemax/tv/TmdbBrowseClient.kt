@@ -78,7 +78,7 @@ object TmdbBrowseClient {
         HomeSectionSpec("Animation", tv = false, genre = "Animation"),
     )
 
-    fun isConfigured(): Boolean = BuildConfig.TMDB_API_KEY.trim().isNotBlank()
+    fun isConfigured(): Boolean = TmdbKeyStore.current().isNotBlank()
 
     suspend fun fetchHomeResponse(): HomeResponse? = withContext(Dispatchers.IO) {
         if (!isConfigured()) {
@@ -605,7 +605,7 @@ object TmdbBrowseClient {
     }
 
     private fun tmdbGet(path: String, extraParams: Map<String, String> = emptyMap()): JsonObject? {
-        val apiKey = BuildConfig.TMDB_API_KEY.trim()
+        val apiKey = TmdbKeyStore.current()
         if (apiKey.isBlank()) return null
 
         val query = listOf(

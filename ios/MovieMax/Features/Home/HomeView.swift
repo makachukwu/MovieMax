@@ -81,6 +81,8 @@ struct HomeView: View {
 
                 if model.loading {
                     HomeShimmer()
+                } else if !TmdbBrowseClient.isConfigured {
+                    tmdbSetupPrompt
                 } else if let error = model.error, model.sections.isEmpty, model.continueWatching.isEmpty {
                     Text(error).foregroundStyle(.red).padding()
                 } else {
@@ -110,6 +112,40 @@ struct HomeView: View {
         .onReceive(NotificationCenter.default.publisher(for: .movieMaxProfileDidChange)) { _ in
             Task { await loadGreetingName() }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .movieMaxTmdbKeyDidChange)) { _ in
+            Task { await model.load() }
+        }
+    }
+
+    private var tmdbSetupPrompt: some View {
+        VStack(spacing: 12) {
+            Image(systemName: "key.fill")
+                .font(.system(size: 30, weight: .semibold))
+                .foregroundStyle(MovieMaxTheme.cyan)
+            Text("Add a TMDB API key")
+                .font(.title3.bold())
+                .foregroundStyle(.white)
+            Text("Get a free key at themoviedb.org/settings/api, then paste it in Settings to load movies and shows.")
+                .font(.subheadline)
+                .foregroundStyle(MovieMaxTheme.grayText)
+                .multilineTextAlignment(.center)
+            Button {
+                appState.path.append(.settings)
+            } label: {
+                Text("Open Settings")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.black)
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
+                    .background(MovieMaxTheme.cyan)
+                    .clipShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.horizontal, 28)
+        .padding(.top, 36)
     }
 
     private var homeTitle: String {

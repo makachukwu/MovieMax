@@ -3,6 +3,7 @@ package com.vgt.moviemax.tv
 import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
@@ -56,6 +57,9 @@ class ProfileFragment : Fragment() {
         view.findViewById<View>(R.id.profile_primary_action)?.setOnClickListener {
             showChangeNameDialog()
         }
+        view.findViewById<View>(R.id.profile_tmdb_key_action)?.setOnClickListener {
+            showTmdbKeyDialog()
+        }
         (activity as? Host)?.onProfileReady(this)
         loadProfile()
     }
@@ -67,7 +71,12 @@ class ProfileFragment : Fragment() {
     }
 
     fun requestContentFocus() {
-        view?.findViewById<View>(R.id.profile_primary_action)?.requestFocus()
+        val targetId = if (!TmdbBrowseClient.isConfigured()) {
+            R.id.profile_tmdb_key_action
+        } else {
+            R.id.profile_primary_action
+        }
+        view?.findViewById<View>(targetId)?.requestFocus()
     }
 
     private fun setupContinueGrid(grid: VerticalGridView?) {
@@ -131,10 +140,16 @@ class ProfileFragment : Fragment() {
 
     private fun focusActionsFromGrid(): Boolean {
         val root = view ?: return false
-        return root.findViewById<View>(R.id.profile_primary_action)?.requestFocus() == true
+        val targetId = if (!TmdbBrowseClient.isConfigured()) {
+            R.id.profile_tmdb_key_action
+        } else {
+            R.id.profile_primary_action
+        }
+        return root.findViewById<View>(targetId)?.requestFocus() == true
     }
 
-    private fun sidebarFocusTargetId(): Int = R.id.profile_primary_action
+    private fun sidebarFocusTargetId(): Int =
+        if (!TmdbBrowseClient.isConfigured()) R.id.profile_tmdb_key_action else R.id.profile_primary_action
 
     private fun loadProfile() {
         val root = view ?: return
@@ -168,6 +183,13 @@ class ProfileFragment : Fragment() {
             getString(R.string.profile_stats_summary, myListCount, continueWatching.size)
         root.findViewById<TextView>(R.id.profile_primary_action_label)?.text =
             getString(R.string.profile_change_name)
+        root.findViewById<TextView>(R.id.profile_tmdb_key_state)?.text = getString(
+            if (TmdbBrowseClient.isConfigured()) {
+                R.string.profile_tmdb_key_set
+            } else {
+                R.string.profile_tmdb_key_not_set
+            }
+        )
         root.findViewById<View>(R.id.profile_sign_out_action)?.visibility = View.GONE
         root.findViewById<View>(R.id.profile_subscription_card)?.visibility = View.GONE
 
@@ -211,6 +233,55 @@ class ProfileFragment : Fragment() {
                     loadProfile()
                 } else {
                     input.error = getString(R.string.profile_name_required)
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    private fun showTmdbKeyDialog() {
+        val context = context ?: return
+        val input = EditText(context).apply {
+            setText(TmdbKeyStore.savedKey(context))
+            setSelection(text.length)
+            setSingleLine(true)
+            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            hint = getString(R.string.profile_tmdb_key_hint)
+        }
+        val padding = (20 * resources.displayMetrics.density).toInt()
+        val container = FrameLayout(context).apply {
+            setPadding(padding, padding / 2, padding, 0)
+            addView(input)
+        }
+        val builder = AlertDialog.Builder(context, R.style.Theme_MovieMax_AlertDialog)
+            .setTitle(R.string.profile_tmdb_key_title)
+            .setMessage(R.string.profile_tmdb_key_message)
+            .setView(container)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.profile_tmdb_key_save, null)
+        val hasSavedKey = TmdbKeyStore.hasSavedKey(context)
+        if (hasSavedKey) {
+            builder.setNeutralButton(R.string.profile_tmdb_key_clear, null)
+        }
+        val dialog = builder.create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val key = input.text?.toString().orEmpty().trim()
+                if (key.isEmpty()) {
+                    input.error = getString(R.string.profile_tmdb_key_required)
+                } else {
+                    TmdbKeyStore.save(context, key)
+                    HomeContentManager.clearHomeCache(context)
+                    dialog.dismiss()
+                    activity?.recreate()
+                }
+            }
+            if (hasSavedKey) {
+                dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                    TmdbKeyStore.clear(context)
+                    HomeContentManager.clearHomeCache(context)
+                    dialog.dismiss()
+                    activity?.recreate()
                 }
             }
         }

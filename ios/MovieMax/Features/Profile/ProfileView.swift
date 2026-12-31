@@ -299,10 +299,39 @@ private struct AvatarPickerSheet: View {
 }
 
 struct SettingsView: View {
+    @EnvironmentObject private var appState: AppState
     @ObservedObject private var playback = PlaybackSettingsStore.shared
+    @State private var tmdbKeyDraft = AppConfig.storedTmdbAPIKey
 
     var body: some View {
         List {
+            Section {
+                SecureField("Paste your TMDB API key", text: $tmdbKeyDraft)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .onSubmit { saveTmdbKey() }
+                Button {
+                    saveTmdbKey()
+                } label: {
+                    Label("Save key", systemImage: "key.fill")
+                }
+                .disabled(tmdbKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+
+                if !AppConfig.storedTmdbAPIKey.isEmpty {
+                    Button(role: .destructive) {
+                        clearTmdbKey()
+                    } label: {
+                        Label("Remove saved key", systemImage: "trash")
+                    }
+                }
+            } header: {
+                Text("TMDB API key")
+            } footer: {
+                Text(AppConfig.storedTmdbAPIKey.isEmpty
+                     ? "No key saved on this device. Create a free key at themoviedb.org/settings/api."
+                     : "Stored on this device only and used for TMDB catalog requests.")
+            }
+
             Section {
                 ForEach(PlaybackQualityMode.allCases) { mode in
                     Button {
@@ -357,5 +386,22 @@ struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .background(MovieMaxTheme.background.ignoresSafeArea())
         .navigationTitle("Settings")
+        .onAppear { tmdbKeyDraft = AppConfig.storedTmdbAPIKey }
+    }
+
+    private func saveTmdbKey() {
+        let trimmed = tmdbKeyDraft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        AppConfig.storedTmdbAPIKey = trimmed
+        tmdbKeyDraft = trimmed
+        NotificationCenter.default.post(name: .movieMaxTmdbKeyDidChange, object: nil)
+        appState.showToast("TMDB key saved")
+    }
+
+    private func clearTmdbKey() {
+        AppConfig.storedTmdbAPIKey = ""
+        tmdbKeyDraft = ""
+        NotificationCenter.default.post(name: .movieMaxTmdbKeyDidChange, object: nil)
+        appState.showToast("TMDB key removed")
     }
 }

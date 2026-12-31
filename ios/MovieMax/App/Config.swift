@@ -2,11 +2,30 @@ import Foundation
 
 enum AppConfig {
     static let webBase = "https://hdepic.xyz"
+    static let tmdbAPIKeyDefaultsKey = "MovieMax.TMDBAPIKey"
+
+    /// Optional key entered in Settings. Stored locally on this device only.
+    static var storedTmdbAPIKey: String {
+        get {
+            (UserDefaults.standard.string(forKey: tmdbAPIKeyDefaultsKey) ?? "")
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        set {
+            UserDefaults.standard.set(
+                newValue.trimmingCharacters(in: .whitespacesAndNewlines),
+                forKey: tmdbAPIKeyDefaultsKey
+            )
+        }
+    }
+
     /// Supplied at build time through the `TMDB_API_KEY` build setting.
-    /// Do not commit API keys. See README.md for local setup.
-    static let tmdbAPIKey =
-        (Bundle.main.object(forInfoDictionaryKey: "TMDBAPIKey") as? String ?? "")
-        .trimmingCharacters(in: .whitespacesAndNewlines)
+    /// A key saved in Settings overrides the build-time value.
+    static var tmdbAPIKey: String {
+        let saved = storedTmdbAPIKey
+        if !saved.isEmpty { return saved }
+        return (Bundle.main.object(forInfoDictionaryKey: "TMDBAPIKey") as? String ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
     static let tmdbAPI = "https://api.themoviedb.org/3"
     static let tmdbImageBase = "https://image.tmdb.org/t/p"
     static let iosUserAgent =

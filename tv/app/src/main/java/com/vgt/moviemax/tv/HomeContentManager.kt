@@ -29,7 +29,7 @@ object HomeContentManager {
             }
         }
         if (!TmdbBrowseClient.isConfigured()) {
-            Log.e(TAG, "TMDB_API_KEY missing — homepage requires MovieMax-TV/local.properties")
+            Log.e(TAG, "TMDB API key missing — set it in Profile → TMDB API key")
             return@withContext null
         }
         val response = TmdbBrowseClient.fetchHomeResponse()
@@ -64,6 +64,16 @@ object HomeContentManager {
         if (snapshot.liveMatches.isNotEmpty()) {
             cachedLiveMatches = snapshot.liveMatches
             cachedLiveMatchesAtMs = snapshot.savedAtMs
+        }
+    }
+
+    fun clearHomeCache(context: Context) {
+        cachedHomeResponse = null
+        cachedHomeAtMs = 0L
+        try {
+            HomeCacheStore.clear(context)
+        } catch (error: Exception) {
+            Log.w(TAG, "Home cache clear failed", error)
         }
     }
 

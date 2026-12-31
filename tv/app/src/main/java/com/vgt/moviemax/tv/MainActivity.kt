@@ -289,11 +289,24 @@ class MainActivity : FragmentActivity(),
     }
 
     private fun bindProfileFocus() {
-        bindNavDownFocus(R.id.profile_primary_action)
+        val firstActionId = if (!TmdbBrowseClient.isConfigured()) {
+            R.id.profile_tmdb_key_action
+        } else {
+            R.id.profile_primary_action
+        }
+        bindNavDownFocus(firstActionId)
         val primary = findViewById<View>(R.id.profile_primary_action)
+        val tmdbAction = findViewById<View>(R.id.profile_tmdb_key_action)
+        val grid = findViewById<View>(R.id.profile_continue_grid)
         primary?.nextFocusUpId = R.id.nav_profile
-        primary?.nextFocusDownId = R.id.profile_continue_grid
-        findViewById<View>(R.id.profile_continue_grid)?.nextFocusUpId = R.id.profile_primary_action
+        primary?.nextFocusDownId = R.id.profile_tmdb_key_action
+        tmdbAction?.nextFocusUpId = if (firstActionId == R.id.profile_tmdb_key_action) {
+            R.id.nav_profile
+        } else {
+            R.id.profile_primary_action
+        }
+        tmdbAction?.nextFocusDownId = R.id.profile_continue_grid
+        grid?.nextFocusUpId = R.id.profile_tmdb_key_action
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
@@ -398,6 +411,10 @@ class MainActivity : FragmentActivity(),
         }.commit()
         bindMyListFocus()
         fragment.requestGridFocus()
+    }
+
+    fun openProfile() {
+        showProfile()
     }
 
     private fun showProfile() {

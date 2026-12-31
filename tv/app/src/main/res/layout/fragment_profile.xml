@@ -182,7 +182,7 @@
                 android:id="@+id/profile_primary_action"
                 style="@style/Widget.MovieMax.ProfileActionRow"
                 android:layout_marginTop="28dp"
-                android:nextFocusDown="@id/profile_sign_out_action"
+                android:nextFocusDown="@id/profile_tmdb_key_action"
                 android:nextFocusUp="@id/nav_profile">
 
                 <TextView
@@ -206,11 +206,47 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/profile_tmdb_key_action"
+                style="@style/Widget.MovieMax.ProfileActionRow"
+                android:layout_marginTop="10dp"
+                android:nextFocusDown="@id/profile_continue_grid"
+                android:nextFocusUp="@id/profile_primary_action">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:duplicateParentState="true"
+                    android:text="@string/profile_tmdb_key_title"
+                    android:textColor="@color/profile_action_text_color"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/profile_tmdb_key_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:duplicateParentState="true"
+                    android:text="@string/profile_tmdb_key_not_set"
+                    android:textColor="@color/profile_action_text_color"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:duplicateParentState="true"
+                    android:text="›"
+                    android:textColor="@color/profile_action_text_color"
+                    android:textSize="22sp" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:id="@+id/profile_sign_out_action"
                 style="@style/Widget.MovieMax.ProfileActionRow"
                 android:layout_marginTop="10dp"
                 android:nextFocusDown="@id/profile_continue_grid"
-                android:nextFocusUp="@id/profile_primary_action"
+                android:nextFocusUp="@id/profile_tmdb_key_action"
                 android:visibility="gone"
                 tools:visibility="visible">
 
@@ -262,7 +298,7 @@
                 android:clipToPadding="false"
                 android:descendantFocusability="afterDescendants"
                 android:focusable="false"
-                android:nextFocusUp="@id/profile_sign_out_action"
+                android:nextFocusUp="@id/profile_tmdb_key_action"
                 android:scrollbars="none"
                 android:visibility="gone"
                 tools:visibility="visible" />

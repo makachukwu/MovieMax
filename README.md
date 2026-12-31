@@ -11,6 +11,19 @@ Both clients live in this one repository:
 
 The two apps are separate on purpose. Each one uses the player, focus handling, and UI patterns that feel right on its platform instead of sharing a cross-platform layer. What they share is the name, the catalog, the live-sports sources, and the same local-first approach.
 
+## Download
+
+Prebuilt binaries are on the [Releases](https://github.com/omerekelly/MovieMax/releases) page:
+
+- **Android TV / Google TV** — `MovieMax-TV-<version>.apk` (Android 8.0+, works on arm64 and 32-bit devices).
+- **Mac** — `MovieMax-macOS-<version>.zip` (Mac Catalyst, ad-hoc signed). On first launch, right-click the app and choose **Open**, or allow it under **System Settings → Privacy & Security**.
+- **iPhone / iPad** — build from source with Xcode using the instructions below.
+
+Release builds do not bundle a TMDB API key. After installing, add your own key in the app:
+
+- **Android TV:** **Profile → TMDB API key**
+- **Mac / iPhone / iPad:** **Profile → Settings → TMDB API key**
+
 ## Screenshots
 
 <p align="center">
@@ -59,13 +72,13 @@ My List, watch history, playback progress, the local profile, caches, and Androi
 ## A few practical notes
 
 - MovieMax does not host or distribute media. Streams and playback metadata come from third-party services at runtime, and those services can change, rate-limit, or disappear without notice.
-- You need your own TMDB API key to load catalog data. No keys are included in this repository, and the apps still build without one, though TMDB rows will be empty.
+- You need your own TMDB API key to load catalog data. No keys are included in this repository or the prebuilt releases, and the apps still build without one. You can paste your key into the app at runtime, or supply it at build time as described below.
 - The iOS, iPad, and Mac builds share the bundle ID `com.vgt.moviemax`. The TV app uses `com.vgt.moviemax.tv`.
 - If you installed an older pre-rename TV build, the new package installs alongside it instead of upgrading it. Local data from the old package is not migrated.
 
 ## Configure TMDB
 
-Grab a free API key from [TMDB](https://www.themoviedb.org/settings/api). Keep it in a local file that git ignores.
+Grab a free API key from [TMDB](https://www.themoviedb.org/settings/api). Keep it in a local file that git ignores, or enter it inside the app after launch. A key saved in the app is stored only on that device and overrides any build-time key.
 
 For the Apple apps, copy the example config and add your key:
 

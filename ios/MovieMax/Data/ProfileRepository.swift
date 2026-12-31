@@ -3,6 +3,7 @@ import SwiftUI
 
 extension Notification.Name {
     static let movieMaxProfileDidChange = Notification.Name("MovieMaxProfileDidChange")
+    static let movieMaxTmdbKeyDidChange = Notification.Name("MovieMaxTmdbKeyDidChange")
 }
 
 struct UserProfile: Hashable {
