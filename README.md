@@ -11,6 +11,27 @@ Both clients live in this one repository:
 
 The two apps are separate on purpose. Each one uses the player, focus handling, and UI patterns that feel right on its platform instead of sharing a cross-platform layer. What they share is the name, the catalog, the live-sports sources, and the same local-first approach.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/ios-home.png" width="240" alt="MovieMax home screen on iPhone">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/ios-live.png" width="240" alt="MovieMax live sports on iPhone">
+</p>
+<p align="center"><sub>iPhone: home and live sports</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/mac-home.png" width="620" alt="MovieMax running on Mac">
+</p>
+<p align="center"><sub>Mac Catalyst</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/tv-home.png" width="410" alt="MovieMax home screen on Android TV">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/tv-live.png" width="410" alt="MovieMax live sports on Android TV">
+</p>
+<p align="center"><sub>Android TV: home and live sports</sub></p>
+
 ## What you get
 
 ### Browse
