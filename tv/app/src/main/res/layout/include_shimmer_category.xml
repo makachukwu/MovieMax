@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.shimmer.ShimmerFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/shimmer_category"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="@dimen/row_horizontal_padding"
+    android:paddingTop="@dimen/category_grid_margin_top"
+    android:paddingEnd="@dimen/row_horizontal_padding"
+    android:paddingBottom="@dimen/category_grid_margin_bottom"
+    android:visibility="gone"
+    app:shimmer_auto_start="false"
+    app:shimmer_base_alpha="0.55"
+    app:shimmer_duration="1200"
+    app:shimmer_highlight_alpha="0.9"
+    app:shimmer_tilt="18">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <include layout="@layout/include_shimmer_category_card" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <include layout="@layout/include_shimmer_category_card" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+
+            <include
+                layout="@layout/include_shimmer_category_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/category_card_spacing" />
+        </LinearLayout>
+    </LinearLayout>
+</com.facebook.shimmer.ShimmerFrameLayout>

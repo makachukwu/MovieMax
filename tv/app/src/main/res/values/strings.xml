@@ -1,0 +1,183 @@
+<resources>
+    <string name="app_name">MovieMax</string>
+    <string name="app_name_spoken">MovieMax</string>
+    <string name="assistant_alias_moviemax_mass">MovieMax</string>
+    <string name="assistant_alias_moviemax_alt">MovieMax</string>
+    <string name="browse_title">MovieMax</string>
+    <string name="related_movies">More Like This</string>
+    <string name="grid_view">Grid View</string>
+    <string name="error_fragment">Error Fragment</string>
+    <string name="personal_settings">Personal Settings</string>
+    <string name="play_movie">Play</string>
+    <string name="account">Account</string>
+    <string name="search">Search</string>
+    <string name="search_back">Back to Browse</string>
+    <string name="search_voice">Voice Search</string>
+    <string name="search_voice_prompt">Say a movie or show name</string>
+    <string name="search_voice_listening">Listening…</string>
+    <string name="search_voice_unavailable">Voice search is not available on this device</string>
+    <string name="search_voice_failed">Couldn\'t hear that. Try again.</string>
+    <string name="search_voice_permission_title">Microphone access</string>
+    <string name="search_voice_permission_message">MovieMax needs the microphone to hear voice search. Xiaomi TVs often hide the system prompt — tap Allow, and if nothing appears, grant Microphone in app settings.</string>
+    <string name="search_voice_permission_allow">Allow microphone</string>
+    <string name="search_voice_permission_settings">Microphone permission was not granted. Open app settings and enable Microphone, then try Voice Search again.</string>
+    <string name="search_voice_open_settings">Open settings</string>
+    <string name="search_space">Space</string>
+    <string name="search_delete">Delete</string>
+    <string name="search_no_results">No results found</string>
+    <string name="search_type_to_begin">Type on a keyboard, or use the on-screen keys</string>
+    <string name="search_settings_description">Movies and TV shows</string>
+    <string name="search_suggestions_label">Suggestions</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shows">Shows</string>
+    <string name="nav_movies">Movies</string>
+    <string name="nav_sports">Live</string>
+    <string name="live_badge">LIVE</string>
+    <string name="nav_my_list">My List</string>
+    <string name="featured_row_title">Today\'s Top Picks for You</string>
+    <string name="continue_watching_row_title">Continue Watching</string>
+    <string name="playback_skip_next_countdown">Skip in %1$ds</string>
+    <string name="playback_loading_episode">Loading episode…</string>
+    <string name="loading_home">Loading…</string>
+    <string name="loading_video">Loading…</string>
+    <string name="loading_trailer">Loading…</string>
+    <string name="playback_status_trying_stream">Trying another stream…</string>
+    <string name="playback_status_reconnecting">Reconnecting…</string>
+    <string name="playback_status_interrupted">Stream interrupted, reconnecting…</string>
+    <string name="playback_sheet_quality">Quality</string>
+    <string name="playback_sheet_audio">Audio</string>
+    <string name="playback_sheet_subtitles">Subtitles</string>
+    <string name="playback_subtitle_off">Off</string>
+    <string name="playback_audio_unavailable">Only one audio track available</string>
+    <string name="detail_seasons_chip_format">%1$d eps</string>
+    <string name="detail_seasons_chip_single">1 ep</string>
+    <string name="no_category_results">No titles found for these filters</string>
+    <string name="filter_year">Year</string>
+    <string name="filter_genre">Genre</string>
+    <string name="filter_country">Country</string>
+    <string name="filter_year_value">Year: %1$s</string>
+    <string name="filter_genre_value">Genre: %1$s</string>
+    <string name="filter_country_value">Country: %1$s</string>
+    <string name="filter_summary_year">Year %1$s</string>
+    <string name="filter_summary_genre">%1$s</string>
+    <string name="filter_summary_country">%1$s</string>
+    <string name="watch_trailer_1">Play trailer</string>
+    <string name="movie">Movie</string>
+
+    <!-- Error messages -->
+    <string name="error_fragment_message">An error occurred</string>
+    <string name="dismiss_error">Dismiss</string>
+    <string name="playback_skip_next_title">Next Episode</string>
+    <string name="playback_skip_next_button">Skip to next episode</string>
+    <string name="playback_skip_next_episode_format">S%1$d E%2$d</string>
+
+    <!-- Detail page -->
+    <string name="detail_series_badge">SERIES</string>
+    <string name="detail_hd">HD</string>
+    <string name="detail_more_episodes">More Episodes</string>
+    <string name="detail_add_my_list">Add to My List</string>
+    <string name="detail_remove_my_list">Remove from My List</string>
+    <string name="detail_match_format">%1$d%% Match</string>
+    <string name="detail_seasons_format">%1$d Seasons</string>
+    <string name="detail_season_format">Season %1$d</string>
+    <string name="detail_episode_count_format">%1$d episodes</string>
+    <string name="detail_episode_count_single">1 episode</string>
+    <string name="detail_continue">Continue</string>
+    <string name="detail_restart">Restart</string>
+    <string name="detail_play_season_episode">Play Season %1$d Episode %2$d</string>
+    <string name="detail_continue_season_episode">Continue Season %1$d Episode %2$d</string>
+    <string name="detail_episode_title_format">Episode %1$d</string>
+    <string name="detail_episode_badge_format">S%1$d: E%2$d</string>
+    <string name="detail_cast_format">Cast: %1$s</string>
+    <string name="detail_genres_format">Genres: %1$s</string>
+    <string name="detail_trailers_more">Trailers &amp; More</string>
+    <string name="detail_related_hint">Press Back to return to details</string>
+    <string name="detail_imdb_format">IMDb %1$.1f</string>
+
+    <!-- Auth -->
+    <string name="auth_tagline">Watch movies and shows on your TV.\nSign in or create an account to continue.</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_sign_up">Sign Up</string>
+    <string name="auth_sign_in_title">Welcome back</string>
+    <string name="auth_sign_in_subtitle">Sign in to pick up where you left off.</string>
+    <string name="auth_sign_up_title">Create your account</string>
+    <string name="auth_sign_up_subtitle">An account is required to browse and watch on MovieMax TV.</string>
+    <string name="auth_sign_in_action">Sign In</string>
+    <string name="auth_sign_up_action">Create Account</string>
+    <string name="auth_username_hint">Username</string>
+    <string name="auth_email_hint">Email address</string>
+    <string name="auth_password_hint">Password (6+ characters)</string>
+    <string name="auth_invalid_input">Enter a valid email and password (6+ characters).</string>
+    <string name="auth_username_required">Choose a username to sign up.</string>
+    <string name="auth_sign_in_success">Signed in successfully.</string>
+    <string name="auth_sign_up_success">Account created. Welcome to MovieMax!</string>
+    <string name="auth_failed">Authentication failed. Please try again.</string>
+    <string name="auth_signed_out">Signed out.</string>
+    <string name="auth_sign_out">Sign Out</string>
+    <string name="auth_signed_in_title">You\'re signed in</string>
+    <string name="auth_signed_in_subtitle">Your My List and watch history are synced.</string>
+    <string name="auth_signed_in_as">Signed in as %1$s</string>
+
+    <!-- Profile -->
+    <string name="profile_guest">Guest</string>
+    <string name="profile_member">Member</string>
+    <string name="profile_guest_message">Sign in to sync My List and watch progress across devices.</string>
+    <string name="profile_signed_in_message">Your account is active. My List and watch history are synced.</string>
+    <string name="profile_manage_account">Manage Account</string>
+    <string name="profile_local_email">Stored on this TV</string>
+    <string name="profile_local_message">My List and watch history are stored only on this TV. No account or network sync is used.</string>
+    <string name="profile_change_name">Change Name</string>
+    <string name="profile_name_required">Enter a name</string>
+    <string name="profile_continue_watching">Continue Watching</string>
+    <string name="profile_stats_summary">%1$d in My List  ·  %2$d Continue Watching</string>
+    <string name="profile_continue_empty">Nothing in progress yet. Start watching something!</string>
+    <string name="profile_subscription_label">Subscription</string>
+    <string name="profile_subscription_free">Free</string>
+    <string name="profile_subscription_free_details">Free daily stream access</string>
+    <string name="profile_subscription_guest_details">Sign in to view your plan and benefits</string>
+    <string name="profile_subscription_loading">Checking subscription…</string>
+    <string name="profile_subscription_unavailable">Unable to load subscription info</string>
+    <string name="profile_subscription_expires">Expires %1$s</string>
+
+    <!-- Live screen -->
+    <string name="sports_empty">No live streams available right now.</string>
+    <string name="sports_search_title">Search Live</string>
+    <string name="sports_search_description">Find a live stream</string>
+    <string name="sports_search_hint">Team, league, or match</string>
+    <string name="sports_no_results">No matching live streams</string>
+    <string name="sports_results_for">Results for \"%1$s\"</string>
+    <string name="subscription_required_title">Subscription Required</string>
+    <string name="subscription_required_message">Subscribe to keep watching on MovieMax.</string>
+    <string name="subscription_required_action">Subscribe</string>
+    <string name="subscription_required_hint">Open MovieMax web subscription to choose a plan.</string>
+
+    <!-- My List screen -->
+    <string name="my_list_empty">Your list is empty. Add titles from any movie or show page.</string>
+    <string name="my_list_sign_in">Sign in to see your saved titles.</string>
+
+    <!-- AI recommendations -->
+    <string name="ai_voice">Voice</string>
+    <string name="ai_ask">Ask AI</string>
+    <string name="ai_prompts_label">Try asking</string>
+    <string name="ai_welcome">Tell me what you\'re in the mood for — comedy, horror, a series, or something like a title you love.</string>
+    <string name="ai_query_placeholder">Type a request</string>
+    <string name="ai_voice_prompt">Tell me what you want to watch</string>
+    <string name="ai_thinking">Finding titles for you…</string>
+    <string name="ai_no_results">No recommendations this time. Try another request.</string>
+    <string name="ai_results_hint">Select a title to search</string>
+    <string name="ai_premium_required">AI recommendations are available on Premium+.</string>
+    <string name="ai_limit_reached">Daily AI limit reached (10/10). Try again tomorrow.</string>
+    <string-array name="ai_prompts">
+        <item>Based on what I watch</item>
+        <item>Feel-good comedies</item>
+        <item>Tense thrillers</item>
+        <item>Korean dramas</item>
+        <item>Sci-fi series</item>
+        <item>Something scary</item>
+        <item>Action movies</item>
+        <item>Documentaries</item>
+    </string-array>
+    <string name="update_required">Update required</string>
+    <string name="update_now">Update now</string>
+    <string name="update_later">Later</string>
+</resources>

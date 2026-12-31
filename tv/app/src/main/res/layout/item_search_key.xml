@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/search_key_label"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/search_key_height"
+    android:layout_margin="1dp"
+    android:background="@drawable/search_key_background"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:gravity="center"
+    android:textColor="@color/text_primary"
+    android:textSize="14sp"
+    tools:text="a" />

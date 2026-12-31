@@ -1,0 +1,689 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01A000000000000000000033 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 01A000000000000000000032 /* Assets.xcassets */; };
+		01C000000000000000000001 /* MovieMaxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000001 /* MovieMaxApp.swift */; };
+		01C000000000000000000002 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000002 /* AppState.swift */; };
+		01C000000000000000000003 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000003 /* Config.swift */; };
+		01C000000000000000000004 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000004 /* Theme.swift */; };
+		01C000000000000000000006 /* ContentRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000006 /* ContentRepository.swift */; };
+		01C000000000000000000007 /* LiveRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000007 /* LiveRepository.swift */; };
+		01C000000000000000000009 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000009 /* DetailView.swift */; };
+		01C00000000000000000000A /* ExploreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000A /* ExploreView.swift */; };
+		01C00000000000000000000B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000B /* HomeView.swift */; };
+		01C00000000000000000000C /* LiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000C /* LiveView.swift */; };
+		01C00000000000000000000D /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000D /* ProfileView.swift */; };
+		01C00000000000000000000E /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000E /* RootView.swift */; };
+		01C00000000000000000000F /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000000F /* MainTabView.swift */; };
+		01C000000000000000000010 /* WatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000010 /* WatchView.swift */; };
+		01C000000000000000000011 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000011 /* Models.swift */; };
+		01C000000000000000000012 /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000012 /* APIError.swift */; };
+		01C000000000000000000013 /* DeviceIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000013 /* DeviceIdentity.swift */; };
+		01C000000000000000000015 /* VixSrcClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000015 /* VixSrcClient.swift */; };
+		01C000000000000000000016 /* WatchRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000016 /* WatchRepository.swift */; };
+		01C000000000000000000017 /* AiRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000017 /* AiRepository.swift */; };
+		01C000000000000000000018 /* DownloadsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000018 /* DownloadsStore.swift */; };
+		01C000000000000000000019 /* AiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000019 /* AiView.swift */; };
+		01C00000000000000000001A /* DownloadsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001A /* DownloadsView.swift */; };
+		01C00000000000000000001B /* DownloadPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001B /* DownloadPickerView.swift */; };
+		01C00000000000000000001C /* NetflixPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001C /* NetflixPlayerView.swift */; };
+		01C00000000000000000001D /* CategoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001D /* CategoryView.swift */; };
+		01C00000000000000000001E /* OrientationLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001E /* OrientationLock.swift */; };
+		01C00000000000000000001F /* TmdbBrowseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000001F /* TmdbBrowseClient.swift */; };
+		01C000000000000000000020 /* LibraryRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000020 /* LibraryRepository.swift */; };
+		01C000000000000000000021 /* MyListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000021 /* MyListView.swift */; };
+		01C000000000000000000022 /* ScoreSwissClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000022 /* ScoreSwissClient.swift */; };
+		01C000000000000000000038 /* FawaNewsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000038 /* FawaNewsClient.swift */; };
+		01C000000000000000000023 /* TheMemeTvClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000023 /* TheMemeTvClient.swift */; };
+		01C000000000000000000024 /* SportyTvClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000024 /* SportyTvClient.swift */; };
+		01C000000000000000000025 /* FawaClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000025 /* FawaClient.swift */; };
+		01C000000000000000000026 /* StaffRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000026 /* StaffRepository.swift */; };
+		01C000000000000000000027 /* StaffFilmographyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000027 /* StaffFilmographyView.swift */; };
+		01C000000000000000000028 /* TrailerPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000028 /* TrailerPlayerView.swift */; };
+		01C000000000000000000029 /* RemotePoster.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000029 /* RemotePoster.swift */; };
+		01C00000000000000000002A /* ProfileRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000002A /* ProfileRepository.swift */; };
+		01C00000000000000000002C /* CdnPlaybackHeaders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000002C /* CdnPlaybackHeaders.swift */; };
+		01C00000000000000000002D /* SubtitleParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000002D /* SubtitleParser.swift */; };
+		01C00000000000000000002E /* ShimmerViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000002E /* ShimmerViews.swift */; };
+		01C00000000000000000002F /* HeaderAwarePlayerItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B00000000000000000002F /* HeaderAwarePlayerItem.swift */; };
+		01C000000000000000000030 /* SheguClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000030 /* SheguClient.swift */; };
+		01C000000000000000000032 /* HLSMasterLock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000032 /* HLSMasterLock.swift */; };
+		01C000000000000000000033 /* PlaybackSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000033 /* PlaybackSettingsStore.swift */; };
+		01C000000000000000000034 /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000034 /* Motion.swift */; };
+		01C000000000000000000037 /* MovieBoxClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B000000000000000000037 /* MovieBoxClient.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		01A000000000000000000030 /* MovieMax.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MovieMax.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		01A000000000000000000031 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		01A000000000000000000032 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		01B000000000000000000001 /* MovieMaxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieMaxApp.swift; sourceTree = "<group>"; };
+		01B000000000000000000002 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		01B000000000000000000003 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		01B000000000000000000004 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		01B000000000000000000006 /* ContentRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentRepository.swift; sourceTree = "<group>"; };
+		01B000000000000000000007 /* LiveRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveRepository.swift; sourceTree = "<group>"; };
+		01B000000000000000000009 /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
+		01B00000000000000000000A /* ExploreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExploreView.swift; sourceTree = "<group>"; };
+		01B00000000000000000000B /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		01B00000000000000000000C /* LiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveView.swift; sourceTree = "<group>"; };
+		01B00000000000000000000D /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		01B00000000000000000000E /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		01B00000000000000000000F /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		01B000000000000000000010 /* WatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchView.swift; sourceTree = "<group>"; };
+		01B000000000000000000011 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		01B000000000000000000012 /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		01B000000000000000000013 /* DeviceIdentity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceIdentity.swift; sourceTree = "<group>"; };
+		01B000000000000000000015 /* VixSrcClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VixSrcClient.swift; sourceTree = "<group>"; };
+		01B000000000000000000016 /* WatchRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRepository.swift; sourceTree = "<group>"; };
+		01B000000000000000000017 /* AiRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AiRepository.swift; sourceTree = "<group>"; };
+		01B000000000000000000018 /* DownloadsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadsStore.swift; sourceTree = "<group>"; };
+		01B000000000000000000019 /* AiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AiView.swift; sourceTree = "<group>"; };
+		01B00000000000000000001A /* DownloadsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadsView.swift; sourceTree = "<group>"; };
+		01B00000000000000000001B /* DownloadPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadPickerView.swift; sourceTree = "<group>"; };
+		01B00000000000000000001C /* NetflixPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetflixPlayerView.swift; sourceTree = "<group>"; };
+		01B00000000000000000001D /* CategoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryView.swift; sourceTree = "<group>"; };
+		01B00000000000000000001E /* OrientationLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationLock.swift; sourceTree = "<group>"; };
+		01B00000000000000000001F /* TmdbBrowseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TmdbBrowseClient.swift; sourceTree = "<group>"; };
+		01B000000000000000000020 /* LibraryRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryRepository.swift; sourceTree = "<group>"; };
+		01B000000000000000000021 /* MyListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyListView.swift; sourceTree = "<group>"; };
+		01B000000000000000000022 /* ScoreSwissClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreSwissClient.swift; sourceTree = "<group>"; };
+		01B000000000000000000038 /* FawaNewsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawaNewsClient.swift; sourceTree = "<group>"; };
+		01B000000000000000000023 /* TheMemeTvClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TheMemeTvClient.swift; sourceTree = "<group>"; };
+		01B000000000000000000024 /* SportyTvClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SportyTvClient.swift; sourceTree = "<group>"; };
+		01B000000000000000000025 /* FawaClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FawaClient.swift; sourceTree = "<group>"; };
+		01B000000000000000000026 /* StaffRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaffRepository.swift; sourceTree = "<group>"; };
+		01B000000000000000000027 /* StaffFilmographyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StaffFilmographyView.swift; sourceTree = "<group>"; };
+		01B000000000000000000028 /* TrailerPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailerPlayerView.swift; sourceTree = "<group>"; };
+		01B000000000000000000029 /* RemotePoster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemotePoster.swift; sourceTree = "<group>"; };
+		01B00000000000000000002A /* ProfileRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileRepository.swift; sourceTree = "<group>"; };
+		01B00000000000000000002C /* CdnPlaybackHeaders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CdnPlaybackHeaders.swift; sourceTree = "<group>"; };
+		01B00000000000000000002D /* SubtitleParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubtitleParser.swift; sourceTree = "<group>"; };
+		01B00000000000000000002E /* ShimmerViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShimmerViews.swift; sourceTree = "<group>"; };
+		01B00000000000000000002F /* HeaderAwarePlayerItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderAwarePlayerItem.swift; sourceTree = "<group>"; };
+		01B000000000000000000030 /* SheguClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheguClient.swift; sourceTree = "<group>"; };
+		01B000000000000000000032 /* HLSMasterLock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HLSMasterLock.swift; sourceTree = "<group>"; };
+		01B000000000000000000033 /* PlaybackSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackSettingsStore.swift; sourceTree = "<group>"; };
+		01B000000000000000000034 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		01B000000000000000000037 /* MovieBoxClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MovieBoxClient.swift; sourceTree = "<group>"; };
+		01B000000000000000000039 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		01A000000000000000000022 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		01A000000000000000000040 = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000039 /* Config.xcconfig */,
+				01A000000000000000000042 /* MovieMax */,
+				01A000000000000000000041 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		01A000000000000000000041 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				01A000000000000000000030 /* MovieMax.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000042 /* MovieMax */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000001 /* MovieMaxApp.swift */,
+				01A000000000000000000043 /* App */,
+				01A000000000000000000045 /* Networking */,
+				01A000000000000000000046 /* Stream */,
+				01A000000000000000000055 /* Live */,
+				01A000000000000000000047 /* Data */,
+				01A000000000000000000048 /* Models */,
+				01A000000000000000000049 /* Features */,
+				01A000000000000000000032 /* Assets.xcassets */,
+				01A000000000000000000056 /* Resources */,
+				01A000000000000000000031 /* Info.plist */,
+			);
+			path = MovieMax;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000043 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000002 /* AppState.swift */,
+				01B000000000000000000003 /* Config.swift */,
+				01B000000000000000000004 /* Theme.swift */,
+				01B000000000000000000034 /* Motion.swift */,
+				01B000000000000000000033 /* PlaybackSettingsStore.swift */,
+				01B00000000000000000001E /* OrientationLock.swift */,
+				01B000000000000000000029 /* RemotePoster.swift */,
+				01B00000000000000000002E /* ShimmerViews.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000045 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000012 /* APIError.swift */,
+				01B000000000000000000013 /* DeviceIdentity.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000046 /* Stream */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000015 /* VixSrcClient.swift */,
+				01B000000000000000000030 /* SheguClient.swift */,
+				01B000000000000000000032 /* HLSMasterLock.swift */,
+				01B000000000000000000016 /* WatchRepository.swift */,
+				01B000000000000000000037 /* MovieBoxClient.swift */,
+				01B00000000000000000002C /* CdnPlaybackHeaders.swift */,
+				01B00000000000000000002F /* HeaderAwarePlayerItem.swift */,
+				01B00000000000000000002D /* SubtitleParser.swift */,
+			);
+			path = Stream;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000047 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000006 /* ContentRepository.swift */,
+				01B000000000000000000007 /* LiveRepository.swift */,
+				01B000000000000000000017 /* AiRepository.swift */,
+				01B000000000000000000018 /* DownloadsStore.swift */,
+				01B00000000000000000001F /* TmdbBrowseClient.swift */,
+				01B000000000000000000020 /* LibraryRepository.swift */,
+				01B000000000000000000026 /* StaffRepository.swift */,
+				01B00000000000000000002A /* ProfileRepository.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000048 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000011 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000049 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				01B00000000000000000000E /* RootView.swift */,
+				01A000000000000000000052 /* AI */,
+				01A00000000000000000004B /* Detail */,
+				01A000000000000000000053 /* Downloads */,
+				01A00000000000000000004C /* Explore */,
+				01A00000000000000000004D /* Home */,
+				01A000000000000000000054 /* Library */,
+				01A00000000000000000004E /* Live */,
+				01A00000000000000000004F /* Profile */,
+				01A000000000000000000050 /* Shell */,
+				01A000000000000000000051 /* Watch */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		01A00000000000000000004B /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000009 /* DetailView.swift */,
+				01B000000000000000000027 /* StaffFilmographyView.swift */,
+				01B000000000000000000028 /* TrailerPlayerView.swift */,
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
+		01A00000000000000000004C /* Explore */ = {
+			isa = PBXGroup;
+			children = (
+				01B00000000000000000000A /* ExploreView.swift */,
+				01B00000000000000000001D /* CategoryView.swift */,
+			);
+			path = Explore;
+			sourceTree = "<group>";
+		};
+		01A00000000000000000004D /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				01B00000000000000000000B /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		01A00000000000000000004E /* Live */ = {
+			isa = PBXGroup;
+			children = (
+				01B00000000000000000000C /* LiveView.swift */,
+			);
+			path = Live;
+			sourceTree = "<group>";
+		};
+		01A00000000000000000004F /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				01B00000000000000000000D /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000050 /* Shell */ = {
+			isa = PBXGroup;
+			children = (
+				01B00000000000000000000F /* MainTabView.swift */,
+			);
+			path = Shell;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000051 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000010 /* WatchView.swift */,
+				01B00000000000000000001C /* NetflixPlayerView.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000052 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000019 /* AiView.swift */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000053 /* Downloads */ = {
+			isa = PBXGroup;
+			children = (
+				01B00000000000000000001A /* DownloadsView.swift */,
+				01B00000000000000000001B /* DownloadPickerView.swift */,
+			);
+			path = Downloads;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000054 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000021 /* MyListView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000055 /* Live */ = {
+			isa = PBXGroup;
+			children = (
+				01B000000000000000000022 /* ScoreSwissClient.swift */,
+				01B000000000000000000038 /* FawaNewsClient.swift */,
+				01B000000000000000000023 /* TheMemeTvClient.swift */,
+				01B000000000000000000024 /* SportyTvClient.swift */,
+				01B000000000000000000025 /* FawaClient.swift */,
+			);
+			path = Live;
+			sourceTree = "<group>";
+		};
+		01A000000000000000000056 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		01A000000000000000000010 /* MovieMax */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 01A000000000000000000013 /* Build configuration list for PBXNativeTarget "MovieMax" */;
+			buildPhases = (
+				01A000000000000000000020 /* Sources */,
+				01A000000000000000000022 /* Frameworks */,
+				01A000000000000000000021 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MovieMax;
+			productName = MovieMax;
+			productReference = 01A000000000000000000030 /* MovieMax.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		01A000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					01A000000000000000000010 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 01A000000000000000000004 /* Build configuration list for PBXProject "MovieMax" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 01A000000000000000000040;
+			productRefGroup = 01A000000000000000000041 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				01A000000000000000000010 /* MovieMax */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		01A000000000000000000021 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01A000000000000000000033 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		01A000000000000000000020 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				01C000000000000000000001 /* MovieMaxApp.swift in Sources */,
+				01C000000000000000000002 /* AppState.swift in Sources */,
+				01C000000000000000000003 /* Config.swift in Sources */,
+				01C000000000000000000004 /* Theme.swift in Sources */,
+				01C000000000000000000034 /* Motion.swift in Sources */,
+				01C000000000000000000033 /* PlaybackSettingsStore.swift in Sources */,
+				01C000000000000000000006 /* ContentRepository.swift in Sources */,
+				01C000000000000000000007 /* LiveRepository.swift in Sources */,
+				01C000000000000000000009 /* DetailView.swift in Sources */,
+				01C00000000000000000000A /* ExploreView.swift in Sources */,
+				01C00000000000000000000B /* HomeView.swift in Sources */,
+				01C00000000000000000000C /* LiveView.swift in Sources */,
+				01C00000000000000000000D /* ProfileView.swift in Sources */,
+				01C00000000000000000000E /* RootView.swift in Sources */,
+				01C00000000000000000000F /* MainTabView.swift in Sources */,
+				01C000000000000000000010 /* WatchView.swift in Sources */,
+				01C000000000000000000011 /* Models.swift in Sources */,
+				01C000000000000000000012 /* APIError.swift in Sources */,
+				01C000000000000000000013 /* DeviceIdentity.swift in Sources */,
+				01C000000000000000000015 /* VixSrcClient.swift in Sources */,
+				01C000000000000000000030 /* SheguClient.swift in Sources */,
+				01C000000000000000000032 /* HLSMasterLock.swift in Sources */,
+				01C000000000000000000016 /* WatchRepository.swift in Sources */,
+				01C000000000000000000037 /* MovieBoxClient.swift in Sources */,
+				01C000000000000000000017 /* AiRepository.swift in Sources */,
+				01C000000000000000000018 /* DownloadsStore.swift in Sources */,
+				01C000000000000000000019 /* AiView.swift in Sources */,
+				01C00000000000000000001A /* DownloadsView.swift in Sources */,
+				01C00000000000000000001B /* DownloadPickerView.swift in Sources */,
+				01C00000000000000000001C /* NetflixPlayerView.swift in Sources */,
+				01C00000000000000000001D /* CategoryView.swift in Sources */,
+				01C00000000000000000001E /* OrientationLock.swift in Sources */,
+				01C00000000000000000001F /* TmdbBrowseClient.swift in Sources */,
+				01C000000000000000000020 /* LibraryRepository.swift in Sources */,
+				01C000000000000000000021 /* MyListView.swift in Sources */,
+				01C000000000000000000022 /* ScoreSwissClient.swift in Sources */,
+				01C000000000000000000038 /* FawaNewsClient.swift in Sources */,
+				01C000000000000000000023 /* TheMemeTvClient.swift in Sources */,
+				01C000000000000000000024 /* SportyTvClient.swift in Sources */,
+				01C000000000000000000025 /* FawaClient.swift in Sources */,
+				01C000000000000000000026 /* StaffRepository.swift in Sources */,
+				01C000000000000000000027 /* StaffFilmographyView.swift in Sources */,
+				01C000000000000000000028 /* TrailerPlayerView.swift in Sources */,
+				01C000000000000000000029 /* RemotePoster.swift in Sources */,
+				01C00000000000000000002E /* ShimmerViews.swift in Sources */,
+				01C00000000000000000002A /* ProfileRepository.swift in Sources */,
+				01C00000000000000000002C /* CdnPlaybackHeaders.swift in Sources */,
+				01C00000000000000000002F /* HeaderAwarePlayerItem.swift in Sources */,
+				01C00000000000000000002D /* SubtitleParser.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		01A000000000000000000002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 01B000000000000000000039 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		01A000000000000000000003 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 01B000000000000000000039 /* Config.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		01A000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3010;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MovieMax/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MovieMax;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vgt.moviemax;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		01A000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3010;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MovieMax/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MovieMax;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vgt.moviemax;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		01A000000000000000000004 /* Build configuration list for PBXProject "MovieMax" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01A000000000000000000002 /* Debug */,
+				01A000000000000000000003 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		01A000000000000000000013 /* Build configuration list for PBXNativeTarget "MovieMax" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01A000000000000000000011 /* Debug */,
+				01A000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 01A000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.facebook.shimmer.ShimmerFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/shimmer_home"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="@dimen/row_horizontal_padding"
+    android:paddingTop="@dimen/browse_rows_margin_top"
+    android:paddingEnd="@dimen/row_horizontal_padding"
+    app:shimmer_auto_start="true"
+    app:shimmer_base_alpha="0.55"
+    app:shimmer_duration="1200"
+    app:shimmer_highlight_alpha="0.9"
+    app:shimmer_tilt="18">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Featured landscape rail -->
+        <View
+            android:layout_width="120dp"
+            android:layout_height="14dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/shimmer_line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="@dimen/featured_card_width"
+                android:layout_height="@dimen/featured_card_height"
+                android:background="@drawable/shimmer_block" />
+
+            <View
+                android:layout_width="@dimen/featured_card_width"
+                android:layout_height="@dimen/featured_card_height"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/shimmer_block" />
+
+            <View
+                android:layout_width="@dimen/featured_card_width"
+                android:layout_height="@dimen/featured_card_height"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/shimmer_block" />
+
+            <View
+                android:layout_width="@dimen/featured_card_width"
+                android:layout_height="@dimen/featured_card_height"
+                android:layout_marginStart="10dp"
+                android:background="@drawable/shimmer_block" />
+        </LinearLayout>
+
+        <!-- Continue Watching -->
+        <View
+            android:layout_width="180dp"
+            android:layout_height="16dp"
+            android:layout_marginTop="36dp"
+            android:background="@drawable/shimmer_line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <include layout="@layout/include_shimmer_poster_card" />
+
+            <include
+                layout="@layout/include_shimmer_poster_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" />
+
+            <include
+                layout="@layout/include_shimmer_poster_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" />
+
+            <include
+                layout="@layout/include_shimmer_poster_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+
+        <!-- Second catalog row -->
+        <View
+            android:layout_width="140dp"
+            android:layout_height="16dp"
+            android:layout_marginTop="28dp"
+            android:background="@drawable/shimmer_line" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <include layout="@layout/include_shimmer_poster_card" />
+
+            <include
+                layout="@layout/include_shimmer_poster_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" />
+
+            <include
+                layout="@layout/include_shimmer_poster_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" />
+
+            <include
+                layout="@layout/include_shimmer_poster_card"
+                android:layout_width="@dimen/card_width"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" />
+        </LinearLayout>
+    </LinearLayout>
+</com.facebook.shimmer.ShimmerFrameLayout>

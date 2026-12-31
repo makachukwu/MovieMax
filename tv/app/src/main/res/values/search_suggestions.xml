@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="search_suggestions">
+        <item>Stand-up Comedy</item>
+        <item>Step Up</item>
+        <item>Star Trek</item>
+        <item>Steamy Movies</item>
+        <item>Rogue One: A Star Wars Story</item>
+        <item>Steven Seagal</item>
+        <item>Stephen King</item>
+        <item>Stranger Things</item>
+        <item>Star Wars</item>
+        <item>Action</item>
+        <item>Comedy</item>
+        <item>Horror</item>
+        <item>Documentary</item>
+        <item>Marvel</item>
+        <item>Disney</item>
+    </string-array>
+</resources>

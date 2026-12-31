@@ -1,0 +1,49 @@
+<resources>
+    <!-- Core surfaces -->
+    <color name="background_gradient_start">#000000</color>
+    <color name="background_gradient_end">#000000</color>
+    <color name="default_background">#101114</color>
+    <color name="surface_elevated">#1F1F1F</color>
+    <color name="fastlane_background">#000000</color>
+    <color name="details_background">#141414</color>
+    <color name="details_actions_background">#181818</color>
+
+    <!-- Brand & accent (MovieMax cyan) -->
+    <color name="brand_primary">#0891b2</color>
+    <color name="brand_primary_dark">#067089</color>
+    <color name="selected_background">#0891b2</color>
+    <color name="search_opaque">#0891b2</color>
+    <color name="focus_ring">#FFFFFFFF</color>
+    <color name="focus_ring_soft">#66FFFFFF</color>
+    <color name="card_unfocused_dim">#99FFFFFF</color>
+    <color name="progress_gradient_start">#1CB7FF</color>
+    <color name="progress_gradient_end">#2FF58B</color>
+    <color name="home_surface">#101114</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_muted">#80FFFFFF</color>
+
+    <!-- Overlays -->
+    <color name="scrim_heavy">#CC000000</color>
+    <color name="scrim_medium">#99000000</color>
+    <color name="scrim_light">#66000000</color>
+    <color name="loading_overlay">#66000000</color>
+    <color name="shimmer_placeholder">#2A2A2A</color>
+    <color name="shimmer_highlight">#44FFFFFF</color>
+
+    <!-- Buttons -->
+    <color name="button_primary_bg">#FFFFFFFF</color>
+    <color name="button_primary_text">#141414</color>
+    <color name="button_secondary_bg">#66FFFFFF</color>
+    <color name="button_secondary_text">#FFFFFF</color>
+
+    <!-- Cards -->
+    <color name="card_progress_track">#4DFFFFFF</color>
+    <color name="live_badge_bg">#0891b2</color>
+    <color name="detail_match_green">#46D369</color>
+    <color name="search_key_bg">#333333</color>
+    <color name="search_key_bg_focused">#555555</color>
+    <color name="search_sidebar_divider">#33FFFFFF</color>
+</resources>

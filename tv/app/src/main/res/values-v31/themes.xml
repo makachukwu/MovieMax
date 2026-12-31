@@ -1,0 +1,9 @@
+<resources>
+
+    <style name="Theme.MovieMax.Splash" parent="@style/Theme.Leanback">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+    </style>
+
+</resources>

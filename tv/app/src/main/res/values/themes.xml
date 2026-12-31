@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MovieMax" parent="@style/Theme.Leanback">
+        <item name="android:colorPrimary">@color/brand_primary</item>
+        <item name="android:colorAccent">@color/brand_primary</item>
+        <item name="android:windowBackground">@color/default_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowSharedElementEnterTransition">@transition/shared_element</item>
+        <item name="android:windowSharedElementReturnTransition">@transition/shared_element</item>
+        <item name="android:windowEnterTransition">@transition/fade</item>
+        <item name="android:windowReturnTransition">@transition/fade</item>
+        <item name="android:alertDialogTheme">@style/Theme.MovieMax.AlertDialog</item>
+        <item name="playbackProgressPrimaryColor">@color/brand_primary</item>
+        <item name="playbackProgressSecondaryColor">@color/card_progress_track</item>
+        <item name="playbackControlsIconHighlightColor">@color/brand_primary</item>
+        <item name="rowHeaderStyle">@style/Widget.MovieMax.RowHeader</item>
+        <item name="browseRowsMarginTop">@dimen/browse_rows_margin_top</item>
+    </style>
+
+    <style name="Theme.MovieMax.Splash" parent="@style/Theme.Leanback">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+    </style>
+
+    <style name="Theme.MovieMax.FilterDialog" parent="@style/Theme.MovieMax">
+        <item name="android:windowIsTranslucent">false</item>
+        <item name="android:windowBackground">@color/default_background</item>
+    </style>
+
+    <style name="Theme.MovieMax.AlertDialog" parent="@android:style/Theme.DeviceDefault.Dialog.Alert">
+        <item name="android:colorAccent">@color/brand_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:windowBackground">@color/surface_elevated</item>
+        <item name="android:backgroundDimAmount">0.72</item>
+    </style>
+
+    <style name="Widget.MovieMax.RowHeader" parent="Widget.Leanback.Row.Header">
+        <item name="android:textSize">@dimen/row_header_text_size</item>
+        <item name="android:textColor">@color/text_muted</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+</resources>

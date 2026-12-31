@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical"
+    android:padding="2dp">
+
+    <FrameLayout
+        android:layout_width="@dimen/featured_card_width"
+        android:layout_height="@dimen/featured_card_height"
+        android:foreground="@drawable/featured_card_focus">
+
+        <ImageView
+            android:id="@+id/featured_image"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/surface_elevated"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/featured_title"
+        android:layout_width="@dimen/featured_card_width"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.MovieMax.Section"
+        android:textColor="@color/text_secondary"
+        tools:text="The Flower in Prison" />
+
+    <TextView
+        android:id="@+id/featured_meta"
+        android:layout_width="@dimen/featured_card_width"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.MovieMax.Caption"
+        android:visibility="gone"
+        tools:text="2024 • Drama"
+        tools:visibility="visible" />
+</LinearLayout>

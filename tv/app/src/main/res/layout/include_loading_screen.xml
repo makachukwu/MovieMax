@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lightweight in-app busy indicator — not the branded cold-start splash. -->
+<ProgressBar xmlns:android="http://schemas.android.com/apk/res/android"
+    style="?android:attr/progressBarStyleLarge"
+    android:layout_width="56dp"
+    android:layout_height="56dp"
+    android:indeterminate="true"
+    android:indeterminateTint="@color/brand_primary" />

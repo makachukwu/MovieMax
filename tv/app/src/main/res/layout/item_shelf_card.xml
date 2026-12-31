@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/shelf_card_root"
+    android:layout_width="@dimen/card_width"
+    android:layout_height="wrap_content"
+    android:background="@drawable/card_focus_background"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical"
+    android:padding="@dimen/card_focus_stroke">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/card_height">
+
+        <ImageView
+            android:id="@+id/shelf_card_cover"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/surface_elevated"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
+
+        <TextView
+            android:id="@+id/shelf_card_live_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="6dp"
+            android:background="@drawable/live_badge_background"
+            android:paddingStart="6dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="2dp"
+            android:text="@string/live_badge"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/type_caption"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:visibility="visible" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/shelf_card_title"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/shelf_card_title_height"
+        android:background="@drawable/shelf_title_background"
+        android:duplicateParentState="true"
+        android:ellipsize="marquee"
+        android:gravity="center"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:singleLine="true"
+        android:textColor="@color/shelf_title_text_color"
+        android:textSize="@dimen/card_title_text_size"
+        android:textStyle="bold"
+        tools:text="Movie Title" />
+</LinearLayout>

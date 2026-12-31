@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="TextAppearance.MovieMax" parent="android:TextAppearance" />
+
+    <!-- Display: spotlight / detail titles -->
+    <style name="TextAppearance.MovieMax.Display" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_display</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:shadowColor">#CC000000</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">2</item>
+        <item name="android:shadowRadius">8</item>
+    </style>
+
+    <!-- Title: player chrome, auth headings, picker -->
+    <style name="TextAppearance.MovieMax.Title" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.Section" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_section</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.Body" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_body</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.Meta" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_meta</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.Caption" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_caption</item>
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.Badge" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_caption</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:letterSpacing">0.18</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.Chip" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_chip</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.Chip.Match">
+        <item name="android:textColor">@color/detail_match_green</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.ButtonLabel" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_body</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/button_primary_text</item>
+    </style>
+
+    <!-- Compat aliases used across layouts -->
+    <style name="TextAppearance.MovieMax.HeroTitle" parent="TextAppearance.MovieMax.Display" />
+    <style name="TextAppearance.MovieMax.HeroMeta" parent="TextAppearance.MovieMax.Meta" />
+    <style name="TextAppearance.MovieMax.HeroDescription" parent="TextAppearance.MovieMax.Body">
+        <item name="android:textColor">@color/text_muted</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.Logo" parent="TextAppearance.MovieMax.Title">
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.FeaturedRowHeader" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/type_section</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.ContinueRowHeader" parent="TextAppearance.MovieMax">
+        <item name="android:textSize">@dimen/continue_row_header_text_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.SpotlightTitle" parent="TextAppearance.MovieMax.Display" />
+
+    <style name="TextAppearance.MovieMax.SpotlightMeta" parent="TextAppearance.MovieMax.Body">
+        <item name="android:textColor">#E6FFFFFF</item>
+        <item name="android:shadowColor">#CC000000</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">4</item>
+    </style>
+
+    <style name="TextAppearance.MovieMax.SpotlightDescription" parent="TextAppearance.MovieMax.Body">
+        <item name="android:textColor">#B3FFFFFF</item>
+        <item name="android:shadowColor">#CC000000</item>
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">4</item>
+    </style>
+
+    <style name="Widget.MovieMax.TopNavButton" parent="android:Widget.TextView">
+        <item name="android:background">@drawable/nav_icon_background</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/type_body</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <style name="Widget.MovieMax.TopNavTab" parent="android:Widget.TextView">
+        <item name="android:background">@drawable/nav_tab_background</item>
+        <item name="android:textSize">@dimen/type_body</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <style name="Widget.MovieMax.SideNavItem" parent="@android:style/Widget">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">4dp</item>
+        <item name="android:background">@drawable/side_nav_item_background</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingBottom">10dp</item>
+    </style>
+
+    <style name="Widget.MovieMax.ProfileActionRow" parent="@android:style/Widget">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/profile_action_row_background</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:focusableInTouchMode">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingBottom">14dp</item>
+    </style>
+
+    <style name="Widget.MovieMax.FilterChip" parent="android:Widget.TextView">
+        <item name="android:background">@drawable/nav_tab_background</item>
+        <item name="android:textColor">@color/nav_tab_text_color</item>
+        <item name="android:textSize">@dimen/type_chip</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">6dp</item>
+        <item name="android:paddingBottom">6dp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+    </style>
+
+    <style name="Widget.MovieMax.MetaChip" parent="android:Widget.TextView">
+        <item name="android:background">@drawable/meta_chip_background</item>
+        <item name="android:textAppearance">@style/TextAppearance.MovieMax.Chip</item>
+        <item name="android:layout_marginEnd">8dp</item>
+    </style>
+
+</resources>

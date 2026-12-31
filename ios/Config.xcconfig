@@ -1,0 +1,5 @@
+// Shared build settings for MovieMax-iOS.
+// Copy Config.local.xcconfig.example to Config.local.xcconfig and set your own
+// TMDB API key there. Config.local.xcconfig is ignored by git.
+TMDB_API_KEY =
+#include? "Config.local.xcconfig"

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="card_progress_track" type="id" />
+    <item name="card_progress_fill" type="id" />
+    <item name="card_live_badge" type="id" />
+    <item name="home_rows_grid" type="id" />
+    <item name="category_grid" type="id" />
+    <item name="my_list_grid" type="id" />
+    <item name="sports_grid" type="id" />
+    <item name="search_results_grid" type="id" />
+    <item name="search_results_header" type="id" />
+    <item name="search_keyboard" type="id" />
+    <item name="search_suggestions" type="id" />
+    <item name="search_voice" type="id" />
+    <item name="profile_primary_action" type="id" />
+    <item name="profile_continue_grid" type="id" />
+    <item name="featured_metadata_panel" type="id" />
+</resources>

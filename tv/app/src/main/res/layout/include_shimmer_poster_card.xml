@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/card_width"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:layout_width="@dimen/card_width"
+        android:layout_height="@dimen/card_height"
+        android:background="@drawable/shimmer_block" />
+
+    <View
+        android:layout_width="160dp"
+        android:layout_height="14dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/shimmer_line" />
+
+    <View
+        android:layout_width="96dp"
+        android:layout_height="12dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/shimmer_line" />
+</LinearLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/default_background" />
+    <item
+        android:width="@dimen/brand_logo_splash_width"
+        android:height="@dimen/brand_logo_splash_height"
+        android:drawable="@drawable/tvicon"
+        android:gravity="center" />
+</layer-list>

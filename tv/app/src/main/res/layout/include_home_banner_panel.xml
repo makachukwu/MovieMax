@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/home_banner_panel"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clickable="false"
+    android:focusable="false"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/row_horizontal_padding"
+    android:paddingTop="@dimen/banner_panel_margin_top"
+    android:visibility="invisible"
+    tools:visibility="visible">
+
+    <ImageView
+        android:id="@+id/home_banner_cover"
+        android:layout_width="@dimen/banner_main_width"
+        android:layout_height="@dimen/banner_main_height"
+        android:background="@color/surface_elevated"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="@dimen/banner_main_height"
+        android:layout_marginStart="@dimen/banner_thumbs_margin_start"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingEnd="24dp">
+
+        <TextView
+            android:id="@+id/home_spotlight_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.MovieMax.SpotlightTitle"
+            android:textSize="28sp"
+            tools:text="All the Queen's Men S5" />
+
+        <TextView
+            android:id="@+id/home_spotlight_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.MovieMax.SpotlightMeta"
+            android:textSize="15sp"
+            tools:text="2021 • IMDb 6.8 • Crime, Drama" />
+
+        <TextView
+            android:id="@+id/home_spotlight_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Left-to-right: keep copy readable while leaving the poster visible on the right -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:centerColor="#66000000"
+                android:endColor="#00000000"
+                android:startColor="#D9000000" />
+        </shape>
+    </item>
+    <!-- Soft bottom fade so actions stay readable without crushing the image -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:endColor="#99000000"
+                android:startColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>

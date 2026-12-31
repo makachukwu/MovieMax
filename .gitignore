@@ -1,0 +1,40 @@
+# macOS / editors
+.DS_Store
+.idea/
+*.iml
+.Playground/
+
+# Local configuration and secrets
+.env
+.env.*
+ios/Config.local.xcconfig
+tv/local.properties
+tv/keystore.properties
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
+
+# Xcode / Apple build output
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult
+*.ipa
+*.dSYM/
+*.dSYM.zip
+
+# Android / Gradle build output
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.externalNativeBuild
+.cxx
+release/
+app/release/
+*.apk
+*.aab
+*.ap_
