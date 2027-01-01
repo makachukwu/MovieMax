@@ -13,12 +13,12 @@ export default async function handler(req,res) {
   let current;
   try { current = new URL(String(req.query.url || '')); } catch { res.statusCode=400; return res.end('A media URL is required'); }
   if (current.protocol !== 'https:' || !allowedHost(current.hostname)) { res.statusCode=403; return res.end('Media host is not allowed'); }
-  const headers = playbackHeaders(current.hostname);
   const range = req.headers.range;
-  if (range) headers.Range = range;
   try {
     let upstream;
     for (let hop=0; hop<=5; hop++) {
+      const headers = playbackHeaders(current.hostname);
+      if (range) headers.Range = range;
       upstream = await fetch(current.href,{method:req.method,headers,redirect:'manual',signal:AbortSignal.timeout(30000)});
       if (![301,302,303,307,308].includes(upstream.status)) break;
       const location=upstream.headers.get('location');
