@@ -102,7 +102,7 @@ export default function App() {
       </section>
     </main>
 
-    <footer><span>© {new Date().getFullYear()} MOVIEMAX</span><span>MADE FOR THE LOVE OF STORIES</span></footer>
+    <footer><span>© {new Date().getFullYear()} MOVIEMAX</span><span>MADE FOR THE LOVE OF STORIES</span><p className="legal-disclaimer"><strong>DISCLAIMER:</strong> MovieMax is an independent movie-discovery interface created for educational and informational purposes. We do not own, host, upload, store, reproduce, or distribute movies or television programmes, and we are not the source of any third-party streams or media links. MovieMax displays catalogue information and, where available, may direct users to external sources. All third-party content remains the responsibility of its respective provider. Users must ensure they have the right to access any content they play or download. MovieMax does not endorse or facilitate copyright infringement.</p></footer>
 
     {selected && <div className="modal-backdrop" onClick={() => { setSelected(null); setSourceUrl('') }}><section className="detail-modal" onClick={event => event.stopPropagation()}>
       <button className="modal-close icon-button" onClick={() => { setSelected(null); setSourceUrl('') }} aria-label="Close"><X/></button>
