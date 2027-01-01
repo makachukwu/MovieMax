@@ -11,12 +11,12 @@ async function vix(id,type,se,ep){
  const ar=await get(base+'/'+path,h);if(!ar.ok)throw Error('VixSrc API unavailable');const a=await ar.json();if(!a.src)throw Error('VixSrc has no embed for this title');
  const embed=abs(base+'/',a.src),er=await get(embed,{...h,Accept:'text/html,application/xhtml+xml'});if(!er.ok)throw Error('VixSrc embed unavailable');const html=await er.text();
  const block=html.slice(Math.max(0,html.indexOf('window.masterPlaylist')),html.indexOf('window.',html.indexOf('window.masterPlaylist')+20)>0?html.indexOf('window.',html.indexOf('window.masterPlaylist')+20):undefined);
- const pick=(s,k)=>s.match(new RegExp('(?:[\\\'"]'+k+'[\\\'"]|\\\\b'+k+')\\\\s*:\\\\s*[\\\'"]([^\\\'"]+)[\\\'"]'))?.[1]||'';
+ const pick=(s,k)=>s.match(new RegExp(k+'\\s*:\\s*[\'"]([^\'"]+)[\'"]'))?.[1]||'';
  const vid=pick(html.slice(Math.max(0,html.indexOf('window.video'))),'id')||html.match(/id:\\s*['"]([0-9]+)['"]/)?.[1],token=pick(block,'token'),expires=pick(block,'expires');
  if(!vid||!token||!expires)throw Error('VixSrc player metadata not found');
  let playlist=pick(block,'url')||`${base}/playlist/${vid}`;const u=new URL(playlist);u.searchParams.set('token',token);u.searchParams.set('expires',expires);u.searchParams.set('lang','en');
  const pr=await get(u.href,{...h,Referer:embed,Accept:'*/*'});if(!pr.ok)throw Error('VixSrc playlist unavailable');const body=await pr.text();if(!body.includes('#EXTM3U'))throw Error('VixSrc did not return HLS');
- const variants=[];let pending='';for(const raw of body.split(/\\r?\\n/)){const line=raw.trim();if(line.startsWith('#EXT-X-STREAM-INF:'))pending=line;else if(line&&!line.startsWith('#')&&pending){variants.push({resolution:pending.match(/RESOLUTION=\\d+x(\\d+)/)?.[1]||'Auto',bandwidth:Number(pending.match(/BANDWIDTH=(\\d+)/)?.[1]||0)});pending=''}}
+ const variants=[];let pending='';for(const raw of body.split(/\r?\n/)){const line=raw.trim();if(line.startsWith('#EXT-X-STREAM-INF:'))pending=line;else if(line&&!line.startsWith('#')&&pending){variants.push({resolution:pending.match(/RESOLUTION=\\d+x(\\d+)/)?.[1]||'Auto',bandwidth:Number(pending.match(/BANDWIDTH=(\\d+)/)?.[1]||0)});pending=''}}
  return [{provider:'VixSrc',format:'HLS',url:u.href,resolution:'Auto'},...variants.map(v=>({provider:'VixSrc',format:'HLS',url:u.href,resolution:v.resolution+'p',bandwidth:v.bandwidth}))];
 }
 
