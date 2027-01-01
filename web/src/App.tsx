@@ -131,7 +131,7 @@ export default function App() {
       : [movie, ...current])
   }
   const isSaved = (movie: Movie) => saved.some(item => item.id === movie.id)
-  const allCaptions = [...new Map(sources.flatMap(source => source.captions || []).filter(caption => caption.url).map(caption => [caption.url, caption])).values()]
+  const allCaptions = Array.from(new Map<string, Caption>(sources.flatMap(source => source.captions || []).filter(caption => caption.url).map(caption => [caption.url, caption] as [string, Caption])).values())
 
   return <div className="app-shell">
     <header className="topbar">
