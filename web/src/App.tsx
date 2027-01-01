@@ -79,10 +79,13 @@ export default function App() {
       setLoading(true)
       setError('')
       try {
-        const path = trimmed
-          ? `/search/${endpoint}?query=${encodeURIComponent(trimmed)}&include_adult=false`
-          : `/trending/${endpoint}/week`
-        const response = await fetch(`/api/tmdb?path=${encodeURIComponent(path.slice(1))}`, {
+        const path = trimmed ? `search/${endpoint}` : `trending/${endpoint}/week`
+        const params = new URLSearchParams({ path })
+        if (trimmed) {
+          params.set('query', trimmed)
+          params.set('include_adult', 'false')
+        }
+        const response = await fetch(`/api/tmdb?${params.toString()}`, {
           headers: { accept: 'application/json' },
           signal: controller.signal
         })
