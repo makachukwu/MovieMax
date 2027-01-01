@@ -21,8 +21,6 @@ const titleOf = (movie: Movie) => movie.title || movie.name || 'Untitled'
 const yearOf = (movie: Movie) => (movie.release_date || movie.first_air_date || '').slice(0, 4)
 
 export default function App() {
-  const [key, setKey] = useState(() => localStorage.getItem('moviemax_tmdb_key') || '')
-  const [draftKey, setDraftKey] = useState(key)
   const [settings, setSettings] = useState(false)
   const [query, setQuery] = useState('')
   const [activeTab, setActiveTab] = useState<'movies' | 'tv' | 'saved'>('movies')
@@ -42,8 +40,8 @@ export default function App() {
   }, [saved])
 
   useEffect(() => {
-    if (!key || activeTab === 'saved') {
-      setItems(activeTab === 'saved' ? saved : [])
+    if (activeTab === 'saved') {
+      setItems(saved)
       return
     }
     const controller = new AbortController()
@@ -54,7 +52,7 @@ export default function App() {
         const path = query.trim()
           ? `/search/${endpoint}?query=${encodeURIComponent(query.trim())}&include_adult=false`
           : `/trending/${endpoint}/week`
-        const response = await fetch(`${API}${path}`, { headers: { Authorization: `Bearer ${key}`, accept: 'application/json' }, signal: controller.signal })
+        const response = await fetch(`/api/tmdb${path}`, { headers: { accept: 'application/json' }, signal: controller.signal })
         if (!response.ok) throw new Error(response.status === 401 ? 'TMDB rejected this API key. Check it in Settings.' : `TMDB request failed (${response.status}).`)
         const data = await response.json() as Feed
         setItems(data.results || [])
@@ -65,7 +63,7 @@ export default function App() {
       }
     }, query ? 250 : 0)
     return () => { controller.abort(); window.clearTimeout(timer) }
-  }, [key, query, endpoint, activeTab, saved])
+  }, [query, endpoint, activeTab, saved])
 
   const toggleSaved = (movie: Movie) => {
     setSaved(current => current.some(item => item.id === movie.id)
@@ -93,9 +91,7 @@ export default function App() {
         <label className="search-box"><Search size={20}/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search movies and shows..." /><kbd>⌘ K</kbd></label>
       </section>
 
-      {!key && activeTab !== 'saved' ? <section className="setup-card">
-        <div className="setup-icon"><Clapperboard size={25}/></div><div><h2>Connect your movie catalogue</h2><p>Add your free TMDB API Read Access Token in settings to load live movie and TV listings.</p><button className="primary-button" onClick={() => setSettings(true)}>Set up MovieMax <span>→</span></button></div>
-      </section> : <section className="catalogue">
+      <section className="catalogue">
         <div className="section-heading"><div><div className="eyebrow"><Compass size={14}/> {activeTab === 'saved' ? 'YOUR COLLECTION' : query ? 'SEARCH RESULTS' : 'CURATED FOR YOU'}</div><h2>{activeTab === 'saved' ? 'My List' : query ? `Results for “${query}”` : activeTab === 'tv' ? 'Trending series' : 'Trending this week'}</h2></div><span className="result-count">{items.length} TITLES</span></div>
         {loading && <div className="state-message">Finding something great…</div>}
         {error && <div className="state-message error-message">{error}</div>}
@@ -104,7 +100,7 @@ export default function App() {
           <div className="poster-wrap">{movie.poster_path ? <img src={image(movie.poster_path)} alt={titleOf(movie)} loading="lazy"/> : <div className="poster-fallback"><Film size={28}/></div>}<span className="rating"><Star size={12} fill="currentColor"/> {movie.vote_average?.toFixed(1) || '—'}</span><span className="poster-hover">VIEW DETAILS</span></div>
           <span className="movie-title">{titleOf(movie)}</span><span className="movie-year">{yearOf(movie) || 'COMING SOON'}</span>
         </button>)}</div>
-      </section>}
+      </section>
     </main>
 
     <footer><span>© {new Date().getFullYear()} MOVIEMAX</span><span>MADE FOR THE LOVE OF STORIES</span></footer>
@@ -120,6 +116,6 @@ export default function App() {
       </div></div>
     </section></div>}
 
-    {settings && <div className="modal-backdrop" onClick={() => setSettings(false)}><section className="settings-modal" onClick={event => event.stopPropagation()}><button className="modal-close icon-button" onClick={() => setSettings(false)} aria-label="Close"><X/></button><div className="eyebrow">PREFERENCES</div><h2>MovieMax settings</h2><p>Connect TMDB to power movie and TV discovery. Your token stays in this browser.</p><label className="field-label">TMDB API Read Access Token</label><input className="token-input" type="password" value={draftKey} onChange={event => setDraftKey(event.target.value)} placeholder="Paste your TMDB bearer token"/><div className="settings-actions"><button className="secondary-button" onClick={() => setSettings(false)}>Cancel</button><button className="primary-button" onClick={() => { const next = draftKey.trim(); setKey(next); localStorage.setItem('moviemax_tmdb_key', next); setSettings(false) }}>Save token</button></div><a className="text-link" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noreferrer">Get an API token from TMDB ↗</a><p className="privacy-note">For this first web build, the token is stored locally in your browser and is not sent to MovieMax servers.</p></section></div>}
+    {settings && <div className="modal-backdrop" onClick={() => setSettings(false)}><section className="settings-modal" onClick={event => event.stopPropagation()}><button className="modal-close icon-button" onClick={() => setSettings(false)} aria-label="Close"><X/></button><div className="eyebrow">PREFERENCES</div><h2>MovieMax is connected</h2><p>Movie and TV discovery is powered by TMDB through MovieMax's secure server connection. You and other visitors do not need to enter an API token.</p><p className="privacy-note">The TMDB access token is stored privately in the hosting environment and is not included in the public website code.</p><a className="text-link" href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">About TMDB ↗</a></section></div>}
   </div>
 }
