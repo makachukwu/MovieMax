@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Bookmark, Check, Clapperboard, Compass, Film, Search, Settings2, Star, X } from 'lucide-react'
+import { Bookmark, Check, Compass, Film, Search, Settings2, Star, X } from 'lucide-react'
 
 type Movie = {
   id: number
@@ -15,7 +15,6 @@ type Movie = {
 }
 type Feed = { results: Movie[] }
 
-const API = 'https://api.themoviedb.org/3'
 const image = (path: string | null, size = 'w500') => path ? `https://image.tmdb.org/t/p/${size}${path}` : ''
 const titleOf = (movie: Movie) => movie.title || movie.name || 'Untitled'
 const yearOf = (movie: Movie) => (movie.release_date || movie.first_air_date || '').slice(0, 4)
@@ -80,7 +79,7 @@ export default function App() {
         <button className={activeTab === 'tv' ? 'nav-active' : ''} onClick={() => { setActiveTab('tv'); setQuery('') }}>TV Shows</button>
         <button className={activeTab === 'saved' ? 'nav-active' : ''} onClick={() => setActiveTab('saved')}>My List</button>
       </nav>
-      <button className="icon-button settings-button" aria-label="Settings" onClick={() => { setDraftKey(key); setSettings(true) }}><Settings2 size={19}/></button>
+      <button className="icon-button settings-button" aria-label="Settings" onClick={() => setSettings(true)}><Settings2 size={19}/></button>
     </header>
 
     <main>
