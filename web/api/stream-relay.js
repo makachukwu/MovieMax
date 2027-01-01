@@ -1,16 +1,19 @@
 const allowedHost = host => host === 'hakunaymatata.com' || host.endsWith('.hakunaymatata.com');
-const playbackHeaders = () => ({
-  'Accept': '*/*',
-  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36',
-  'Origin': 'https://netfilm.world',
-  'Referer': 'https://netfilm.world/'
-});
+const playbackHeaders = host => {
+  if (host === 'bcdnxw.hakunaymatata.com' || host.endsWith('.bcdnxw.hakunaymatata.com')) return {
+    'Accept': '*/*',
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36',
+    'Origin': 'https://netfilm.world',
+    'Referer': 'https://netfilm.world/'
+  };
+  return { 'Accept': '*/*', 'User-Agent': 'okhttp/4.12.0' };
+};
 export default async function handler(req,res) {
   if (!['GET','HEAD'].includes(req.method || 'GET')) { res.setHeader('Allow','GET, HEAD'); res.statusCode=405; return res.end('Method not allowed'); }
   let current;
   try { current = new URL(String(req.query.url || '')); } catch { res.statusCode=400; return res.end('A media URL is required'); }
   if (current.protocol !== 'https:' || !allowedHost(current.hostname)) { res.statusCode=403; return res.end('Media host is not allowed'); }
-  const headers = playbackHeaders();
+  const headers = playbackHeaders(current.hostname);
   const range = req.headers.range;
   if (range) headers.Range = range;
   try {
