@@ -7,3 +7,6 @@
 .player-wrap{display:grid;gap:.7rem;margin-top:1rem}
 .player-wrap video{width:100%;max-height: min(56vw,420px);background:#000;border-radius:12px}
 .player-wrap .text-link{display:inline-block;width:max-content}
+
+
+.legal-disclaimer{flex-basis:100%;width:100%;max-width:1000px;margin:1rem auto 0;color:#9a9ba5;font-size:11px;line-height:1.65;letter-spacing:0;text-transform:none;text-align:center}.legal-disclaimer strong{color:#d8d8df;letter-spacing:.08em}
