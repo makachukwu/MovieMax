@@ -52,7 +52,7 @@ async function lookr(type,se,ep,info){
 export default async function handler(req,res){
  const send=(status,data)=>{res.statusCode=status;res.setHeader('Content-Type','application/json');res.end(JSON.stringify(data))};
  if(req.method!=='GET'){res.setHeader('Allow','GET');return send(405,{error:'Method not allowed'})}
- const id=Number(req.query.tmdbId),type=req.query.type==='tv'?'tv':'movie',se=Math.max(1,Math.min(99,Number(req.query.season)||1)),ep=Math.max(1,Math.min(999,Number(req.query.episode)||1));
+ const id=Number(req.query.tmdbId),type=req.query.type==='tv'?'tv':'movie',se=type==='tv'?Math.max(1,Math.min(99,Number(req.query.season)||1)):0,ep=type==='tv'?Math.max(1,Math.min(999,Number(req.query.episode)||1)):0;
  if(!Number.isInteger(id)||id<1)return send(400,{error:'Valid TMDB ID required'});
  try{const info=await tmdb(id,type),sources=[],errors=[];for(const [name,fn] of [['Shegu',()=>shegu(id,type,se,ep)],['VixSrc',()=>vix(id,type,se,ep)],['MovieBox / Lookr',()=>lookr(type,se,ep,info)]]){try{sources.push(...await fn())}catch(e){errors.push({provider:name,message:e.message||'Unavailable'})}}return send(200,{tmdbId:id,type,season:se,episode:ep,sources,errors})}catch(e){return send(502,{error:e.message||'Provider lookup failed'})}
 }
