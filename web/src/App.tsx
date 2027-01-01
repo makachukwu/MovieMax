@@ -51,7 +51,7 @@ export default function App() {
         const path = query.trim()
           ? `/search/${endpoint}?query=${encodeURIComponent(query.trim())}&include_adult=false`
           : `/trending/${endpoint}/week`
-        const response = await fetch(`/api/tmdb${path}`, { headers: { accept: 'application/json' }, signal: controller.signal })
+        const response = await fetch(`/api/tmdb?path=${encodeURIComponent(path.slice(1))}`, { headers: { accept: 'application/json' }, signal: controller.signal })
         if (!response.ok) throw new Error(response.status === 401 ? 'TMDB rejected this API key. Check it in Settings.' : `TMDB request failed (${response.status}).`)
         const data = await response.json() as Feed
         setItems(data.results || [])

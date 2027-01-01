@@ -9,12 +9,15 @@ export default async function handler(req, res) {
 
   try {
     const incoming = new URL(req.url || '/', 'https://moviemax.local')
-    const route = incoming.pathname.replace(/^\/api\/tmdb\/?/, '')
+    const route = incoming.searchParams.get('path') || ''
     if (!/^(trending|search|movie|tv)(\/|$)/.test(route)) {
       return res.status(400).json({ error: 'Unsupported TMDB endpoint.' })
     }
 
-    const upstream = await fetch(`https://api.themoviedb.org/3/${route}${incoming.search}`, {
+    const query = new URLSearchParams(incoming.searchParams)
+    query.delete('path')
+    const suffix = query.toString() ? `?${query.toString()}` : ''
+    const upstream = await fetch(`https://api.themoviedb.org/3/${route}${suffix}`, {
       headers: { Authorization: `Bearer ${token}`, accept: 'application/json' }
     })
     const body = await upstream.text()
