@@ -30,6 +30,7 @@ export default function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [selected, setSelected] = useState<Movie | null>(null)
+  const [sourceUrl, setSourceUrl] = useState('')
   const [saved, setSaved] = useState<Movie[]>(() => {
     try { return JSON.parse(localStorage.getItem('moviemax_saved') || '[]') as Movie[] } catch { return [] }
   })
@@ -108,10 +109,15 @@ export default function App() {
 
     <footer><span>© {new Date().getFullYear()} MOVIEMAX</span><span>MADE FOR THE LOVE OF STORIES</span></footer>
 
-    {selected && <div className="modal-backdrop" onClick={() => setSelected(null)}><section className="detail-modal" onClick={event => event.stopPropagation()}>
-      <button className="modal-close icon-button" onClick={() => setSelected(null)} aria-label="Close"><X/></button>
+    {selected && <div className="modal-backdrop" onClick={() => { setSelected(null); setSourceUrl('') }}><section className="detail-modal" onClick={event => event.stopPropagation()}>
+      <button className="modal-close icon-button" onClick={() => { setSelected(null); setSourceUrl('') }} aria-label="Close"><X/></button>
       {selected.backdrop_path && <img className="detail-backdrop" src={image(selected.backdrop_path, 'w1280')} alt=""/>}
-      <div className="detail-content"><div className="eyebrow">MOVIEMAX SELECTION</div><h2>{titleOf(selected)}</h2><div className="detail-meta"><span><Star size={14} fill="currentColor"/> {selected.vote_average?.toFixed(1) || '—'}</span><span>{yearOf(selected) || 'Release date unknown'}</span><span>{selected.media_type === 'tv' || activeTab === 'tv' ? 'TV SERIES' : 'MOVIE'}</span></div><p>{selected.overview || 'No synopsis is available for this title yet.'}</p><button className={isSaved(selected) ? 'secondary-button saved-button' : 'primary-button'} onClick={() => toggleSaved(selected)}>{isSaved(selected) ? <><Check size={17}/> Added to My List</> : <><Bookmark size={17}/> Add to My List</>}</button><p className="playback-note">Streaming-provider integration is the next build stage. This catalogue currently provides discovery and watchlist features.</p></div>
+      <div className="detail-content"><div className="eyebrow">MOVIEMAX SELECTION</div><h2>{titleOf(selected)}</h2><div className="detail-meta"><span><Star size={14} fill="currentColor"/> {selected.vote_average?.toFixed(1) || '—'}</span><span>{yearOf(selected) || 'Release date unknown'}</span><span>{selected.media_type === 'tv' || activeTab === 'tv' ? 'TV SERIES' : 'MOVIE'}</span></div><p>{selected.overview || 'No synopsis is available for this title yet.'}</p><button className={isSaved(selected) ? 'secondary-button saved-button' : 'primary-button'} onClick={() => toggleSaved(selected)}>{isSaved(selected) ? <><Check size={17}/> Added to My List</> : <><Bookmark size={17}/> Add to My List</>}</button><div className="source-panel">
+        <label className="field-label" htmlFor="movie-source">Your authorised video link</label>
+        <input id="movie-source" className="token-input" type="url" value={sourceUrl} onChange={event => setSourceUrl(event.target.value)} placeholder="Paste a direct MP4 or HLS (.m3u8) URL"/>
+        {sourceUrl && <div className="player-wrap"><video controls playsInline preload="metadata" src={sourceUrl}>Your browser does not support this video.</video><a className="text-link" href={sourceUrl} target="_blank" rel="noreferrer">Open source ↗</a><a className="text-link" href={sourceUrl} download>Download file ↧</a></div>}
+        <p className="playback-note">Playback works only with direct media links that permit browser access. MP4 downloads depend on the source server allowing downloads; an HLS playlist is not a single downloadable movie file. Use links you are authorised to access.</p>
+      </div></div>
     </section></div>}
 
     {settings && <div className="modal-backdrop" onClick={() => setSettings(false)}><section className="settings-modal" onClick={event => event.stopPropagation()}><button className="modal-close icon-button" onClick={() => setSettings(false)} aria-label="Close"><X/></button><div className="eyebrow">PREFERENCES</div><h2>MovieMax settings</h2><p>Connect TMDB to power movie and TV discovery. Your token stays in this browser.</p><label className="field-label">TMDB API Read Access Token</label><input className="token-input" type="password" value={draftKey} onChange={event => setDraftKey(event.target.value)} placeholder="Paste your TMDB bearer token"/><div className="settings-actions"><button className="secondary-button" onClick={() => setSettings(false)}>Cancel</button><button className="primary-button" onClick={() => { const next = draftKey.trim(); setKey(next); localStorage.setItem('moviemax_tmdb_key', next); setSettings(false) }}>Save token</button></div><a className="text-link" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noreferrer">Get an API token from TMDB ↗</a><p className="privacy-note">For this first web build, the token is stored locally in your browser and is not sent to MovieMax servers.</p></section></div>}
