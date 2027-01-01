@@ -27,6 +27,13 @@ const formatSize = (bytes?: number) => {
   return gb >= 1 ? `${gb.toFixed(2)} GB` : `${Math.max(1, Math.round(bytes / (1024 ** 2)))} MB`
 }
 const directDownload = (source: Source) => source.downloadUrl || (source.format.toLowerCase().includes('mp4') ? source.url : '')
+const downloadHref = (raw: string) => {
+  try {
+    const url = new URL(raw)
+    if (url.protocol === 'https:' && (url.hostname === 'hakunaymatata.com' || url.hostname.endsWith('.hakunaymatata.com'))) return '/api/download-file?url=' + encodeURIComponent(raw)
+  } catch {}
+  return raw
+}
 
 export default function App() {
   const [settings, setSettings] = useState(false)
@@ -182,19 +189,19 @@ export default function App() {
         <div className="source-panel">
           <div className="eyebrow"><Download size={14}/> AVAILABLE DOWNLOADS</div>
           <h3>{isTv(selected, activeTab) ? `Season ${season} · Episode ${episode}` : 'Choose a file quality'}</h3>
-          <button className="primary-button lookup-button" onClick={findDownloads} disabled={sourceLoading}>{sourceLoading ? <><LoaderCircle className="spin-icon" size={16}/> Finding authorised files…</> : <><Search size={16}/> Find download files</>}</button>
+          <button className="primary-button lookup-button" onClick={findDownloads} disabled={sourceLoading}>{sourceLoading ? <><LoaderCircle className="spin-icon" size={16}/> Preparing download links…</> : <><Search size={16}/> Find download files</>}</button>
           {sourceError && <p className="stream-error">{sourceError}</p>}
           {sources.length > 0 && <div className="download-results">
             <div className="download-result-heading">MOVIE FILES <span>{sources.length} AVAILABLE</span></div>
             {sources.map((source, index) => <div className="download-row" key={source.provider + source.resolution + index}>
               <div className="download-info"><strong>{source.resolution || 'Available quality'}</strong><span>{source.provider} · {source.format}{source.size ? ` · ${formatSize(source.size)}` : ''}</span></div>
-              <a className="download-button" href={directDownload(source)} target="_blank" rel="noreferrer"><Download size={15}/> Download</a>
+              <a className="download-button" href={downloadHref(directDownload(source))} download><Download size={15}/> Download</a>
             </div>)}
             <div className="subtitle-section">
               <div className="download-result-heading"><span><Captions size={15}/> SUBTITLES</span><span>{allCaptions.length} FOUND</span></div>
               {allCaptions.length ? allCaptions.map((caption, index) => <div className="download-row subtitle-row" key={caption.url + index}>
                 <div className="download-info"><strong>{caption.display || caption.language || 'Subtitle file'}</strong><span>{caption.language || 'Language not specified'}{caption.fileName ? ` · ${caption.fileName}` : ''}</span></div>
-                <a className="download-button subtitle-button" href={caption.url} target="_blank" rel="noreferrer"><Captions size={15}/> Download SRT</a>
+                <a className="download-button subtitle-button" href={caption.url} target="_blank" rel="noreferrer"><Captions size={15}/> Download subtitle</a>
               </div>) : <p className="subtitle-empty">No matching subtitle was returned by the available source. Subtitle search can be expanded with a dedicated authorised subtitle API.</p>}
             </div>
           </div>}
