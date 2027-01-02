@@ -30,7 +30,7 @@ export default async function handler(req, res) {
     for (let hop = 0; hop <= 5; hop++) {
       const headers = providerHeaders(current.hostname)
       if (range) headers.Range = range
-      upstream = await fetch(current.href, { method: req.method, headers, redirect: 'manual', signal: AbortSignal.timeout(30000) })
+      upstream = await fetch(current.href, { method: req.method, headers, redirect: 'manual' })
       if (![301, 302, 303, 307, 308].includes(upstream.status)) break
       const location = upstream.headers.get('location')
       if (!location || hop === 5) {
@@ -48,8 +48,19 @@ export default async function handler(req, res) {
       const value = upstream.headers.get(key)
       if (value) res.setHeader(key, value)
     }
-    const filename = (current.pathname.split('/').pop() || 'MovieMax-download.mp4').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 120)
-    if (req.method === 'GET' && upstream.ok) res.setHeader('Content-Disposition', `attachment; filename="${filename || 'MovieMax-download.mp4'}"`)
+    const requestedName = String(req.query.filename || '')
+    const fallbackName = current.pathname.split('/').pop() || 'MovieMax-download.mp4'
+    const filename = (requestedName || fallbackName).replace(/[\\/\\r\\n\\0]/g, '_').replace(/[^a-zA-Z0-9._ ()-]/g, '_').trim().slice(0, 160) || 'MovieMax-download.mp4'
+    if (req.method === 'GET' && upstream.ok) {
+      const encoded = encodeURIComponent(filename).replace(/['()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase())
+      res.setHeader('Content-Disposition', `attachment; filename="${filename.replace(/"/g, '_')}"; filename*=UTF-8''${encoded}`)
+    }
+    const contentType = (upstream.headers.get('content-type') || '').toLowerCase()
+    if (req.method === 'GET' && upstream.ok && /^(text\\/html|application\\/json|text\\/plain)/.test(contentType)) {
+      await upstream.body?.cancel().catch(() => {})
+      res.statusCode = 502
+      return res.end('The provider returned a web page or metadata instead of a video file')
+    }
     res.setHeader('Access-Control-Allow-Origin', '*')
     res.setHeader('X-Content-Type-Options', 'nosniff')
     if (req.method === 'HEAD' || !upstream.body) return res.end()
