@@ -27,10 +27,10 @@ const formatSize = (bytes?: number) => {
   return gb >= 1 ? `${gb.toFixed(2)} GB` : `${Math.max(1, Math.round(bytes / (1024 ** 2)))} MB`
 }
 const directDownload = (source: Source) => source.downloadUrl || (source.format.toLowerCase().includes('mp4') ? source.url : '')
-const downloadHref = (raw: string) => {
+const downloadHref = (raw: string, filename: string) => {
   try {
     const url = new URL(raw)
-    if (url.protocol === 'https:' && (url.hostname === 'hakunaymatata.com' || url.hostname.endsWith('.hakunaymatata.com'))) return '/api/download-file?url=' + encodeURIComponent(raw)
+    if (url.protocol === 'https:' && (url.hostname === 'hakunaymatata.com' || url.hostname.endsWith('.hakunaymatata.com'))) return '/api/download-file?url=' + encodeURIComponent(raw) + '&filename=' + encodeURIComponent(filename)
   } catch {}
   return raw
 }
@@ -195,7 +195,7 @@ export default function App() {
             <div className="download-result-heading">MOVIE FILES <span>{sources.length} AVAILABLE</span></div>
             {sources.map((source, index) => <div className="download-row" key={source.provider + source.resolution + index}>
               <div className="download-info"><strong>{source.resolution || 'Available quality'}</strong><span>{source.provider} · {source.format}{source.size ? ` · ${formatSize(source.size)}` : ''}</span></div>
-              <a className="download-button" href={downloadHref(directDownload(source))} download><Download size={15}/> Download</a>
+              <a className="download-button" href={downloadHref(directDownload(source), `${titleOf(selected)}${yearOf(selected) ? ` (${yearOf(selected)})` : ''} - ${source.resolution || 'Download'}.mp4`)} download={`${titleOf(selected)}${yearOf(selected) ? ` (${yearOf(selected)})` : ''} - ${source.resolution || 'Download'}.mp4`}><Download size={15}/> Download</a>
             </div>)}
             <div className="subtitle-section">
               <div className="download-result-heading"><span><Captions size={15}/> SUBTITLES</span><span>{allCaptions.length} FOUND</span></div>
