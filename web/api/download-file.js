@@ -50,13 +50,13 @@ export default async function handler(req, res) {
     }
     const requestedName = String(req.query.filename || '')
     const fallbackName = current.pathname.split('/').pop() || 'MovieMax-download.mp4'
-    const filename = (requestedName || fallbackName).replace(/[\\/\\r\\n\\0]/g, '_').replace(/[^a-zA-Z0-9._ ()-]/g, '_').trim().slice(0, 160) || 'MovieMax-download.mp4'
+    const filename = (requestedName || fallbackName).replace(/[\/\r\n\0]/g, '_').replace(/[^a-zA-Z0-9._ ()-]/g, '_').trim().slice(0, 160) || 'MovieMax-download.mp4'
     if (req.method === 'GET' && upstream.ok) {
       const encoded = encodeURIComponent(filename).replace(/['()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase())
       res.setHeader('Content-Disposition', `attachment; filename="${filename.replace(/"/g, '_')}"; filename*=UTF-8''${encoded}`)
     }
     const contentType = (upstream.headers.get('content-type') || '').toLowerCase()
-    if (req.method === 'GET' && upstream.ok && /^(text\\/html|application\\/json|text\\/plain)/.test(contentType)) {
+    if (req.method === 'GET' && upstream.ok && /^(text\/html|application\/json|text\/plain)/.test(contentType)) {
       await upstream.body?.cancel().catch(() => {})
       res.statusCode = 502
       return res.end('The provider returned a web page or metadata instead of a video file')
